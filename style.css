@@ -80,16 +80,19 @@ h3 a { color: inherit; text-decoration: none; }
 .demo figcaption { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .55rem; margin-bottom: .55rem; }
 .demo figcaption span, .demo p { font-size: .92rem; color: var(--muted); }
 .demo p { margin-top: .6rem; }
-.demo-preview { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #171a20; border-radius: .4rem; overflow: hidden; }
+.demo, .demo-viewer { --frame-ratio: calc(16 / 9); }
+.demo:has(#packaging-title), .demo-viewer:has(video[aria-labelledby="packaging-title"]) { --frame-ratio: calc(480 / 272); }
+.demo:has(#table-title), .demo-viewer:has(video[aria-labelledby="table-title"]) { --frame-ratio: calc(1280 / 656); }
+.demo-preview { position: relative; width: 100%; aspect-ratio: var(--frame-ratio); border-radius: .4rem; overflow: hidden; }
 .demo-preview video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .viewer-close { cursor: pointer; font: inherit; color: white; background: #222833; border: 1px solid #6d7581; border-radius: .35rem; }
 .demo-expand { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .demo-expand:focus-visible, .viewer-close:focus-visible { outline: 3px solid #8fb6ff; outline-offset: -3px; }
-.demo-viewer { width: min(70rem, 94vw); max-width: 94vw; max-height: 94vh; max-height: 94dvh; padding: 0; margin: auto; border: 0; border-radius: .65rem; color: white; background: #171a20; }
+.demo-viewer { width: min(70rem, 94vw, calc((90vh - 4rem) * var(--frame-ratio))); width: min(70rem, 94vw, calc((90dvh - 4rem) * var(--frame-ratio))); max-width: 94vw; max-height: 94vh; max-height: 94dvh; padding: 0; margin: auto; border: 0; border-radius: .65rem; color: white; background: #171a20; }
 .demo-viewer::backdrop { background: rgb(10 14 20 / 80%); }
 .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; }
 .viewer-close { min-height: 2.5rem; padding: .2rem .8rem; }
-.viewer-screen video { display: block; width: 100%; max-height: calc(90vh - 4rem); max-height: calc(90dvh - 4rem); object-fit: contain; background: black; }
+.viewer-screen video { display: block; width: 100%; height: auto; aspect-ratio: var(--frame-ratio); }
 @media (max-width: 700px) {
   .demo-gallery { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
