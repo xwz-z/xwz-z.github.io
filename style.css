@@ -55,6 +55,9 @@ details summary:focus-visible { outline: 2px solid var(--accent); outline-offset
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
 main > section { border-bottom: 1px solid var(--line); padding: 2rem 0 2.2rem; }
 main > section > h2 { font: 500 clamp(1.6rem, 3vw, 2.05rem)/1.2 "Baskervville", Georgia, serif; letter-spacing: -.03em; margin-bottom: 1.45rem; }
+.challenge-figure { margin: 0; }
+.challenge-figure .plate { padding: .4rem; background: white; }
+.challenge-figure figcaption { margin-top: .4rem; color: var(--muted); font-size: .85rem; }
 .publication { display: grid; grid-template-columns: minmax(9rem, 26%) 1fr; align-items: start; gap: clamp(1.2rem, 3vw, 2.2rem); }
 .plate { display: block; padding: 1rem; border: 1px solid #d9dde4; background: radial-gradient(#d4d8df 1px, transparent 1px) 0 0 / 10px 10px #f7f8fa; }
 .paper { display: block; background: white; padding: .35rem; transform: rotate(-3deg); box-shadow: 3px 5px 0 #d7dbe3; }

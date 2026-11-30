@@ -15,7 +15,7 @@
     <header class="intro">
       <div class="identity">
         <h1>Weize Xie<span class="name-zh" lang="zh-CN">（谢伟泽）</span></h1>
-        <p class="bio">我在深圳大学攻读人工智能硕士学位，目前在 Velabot AI 担任具身智能算法实习生。</p>
+        <p class="bio">我在深圳大学攻读人工智能硕士学位，目前在远行光年（Velabot AI）担任具身智能算法实习生。</p>
         <p class="bio">此前，我曾在大湾区大学接受联合科研培养，并在广东省人工智能与数字经济实验室（深圳）和珠海复旦创新研究院实习。</p>
         <address class="contact">
           <a href="mailto:xxxwwwzzz77@gmail.com">
@@ -42,7 +42,7 @@
       </section>
     </header>
     <nav aria-label="页内导航">
-      <a href="#research">已发表论文</a><a href="#submitted">在投论文</a><a href="#experience">实习经历</a><a href="#awards">荣誉与奖项</a>
+      <a href="#research">已发表论文</a><a href="#submitted">在投论文</a><a href="#challenges">机器人竞赛</a><a href="#experience">实习经历</a><a href="#awards">荣誉与奖项</a>
     </nav>
     <section aria-labelledby="research">
       <h2 id="research">已发表论文</h2>
@@ -54,8 +54,8 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 共同第一作者）</span></p>
-          <p class="summary">如果机器人能预判下一刻会看到什么，它能否更准确地选择动作？我参与设计并实现了 ForeDiffusion。它从连续两帧点云及对应的机器人状态中预测下一帧观测的特征，再将当前特征与预测特征一同用于每一步动作去噪。训练时，我们用专家演示中实际出现的下一帧观测特征监督预测。</p>
-          <p class="summary">我在 Adroit 和 MetaWorld 上进行了基线对比和消融实验。在所评估的仿真任务中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，表现最好的基线 SDM Policy 为 74.81%。</p>
+          <p class="summary">我主导了 ForeDiffusion 项目，设计并实现了以未来观测为条件的扩散策略。该策略从连续两帧点云及对应的机器人状态中预测下一帧观测的特征，再将当前特征与预测特征一同用于每一步动作去噪。训练时，我们用专家演示中实际出现的下一帧观测特征监督预测。</p>
+          <p class="summary">我设计并完成了 Adroit 和 MetaWorld 上的实验评估，包括基线对比与消融实验。在所评估的仿真任务中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，表现最好的基线 SDM Policy 为 74.81%。</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">正式论文</a><a href="https://arxiv.org/abs/2601.12925">预印本</a><a href="https://github.com/xwz-z/ForeDiffusion">代码</a></div>
         </div>
       </article>
@@ -81,15 +81,35 @@
         </div>
       </article>
     </section>
+    <section aria-labelledby="challenges">
+      <h2 id="challenges">机器人竞赛</h2>
+      <article class="publication">
+        <div>
+          <figure class="challenge-figure">
+            <a class="plate" href="iros-tabletop.jpg" aria-label="开放桌面操作的真机评测场景"><img class="overview" src="iros-tabletop.jpg" width="1200" height="900" alt="开放桌面操作的真机评测场景"></a>
+            <figcaption>开放桌面操作的真机评测场景</figcaption>
+          </figure>
+        </div>
+        <div>
+        <p class="venue">IROS 2025 Workshop</p>
+        <div class="entry-head"><h3>面向开放环境的多模态机器人操作学习研究</h3><p class="date">2025 年 10 月</p></div>
+        <p class="role">开放桌面环境中的视觉语言操作赛道</p>
+        <p class="summary"><strong>操作策略：</strong>微调后的 GR00T 策略以桌面场景的视觉观测和自然语言指令为输入，预测机械臂动作。</p>
+        <p class="summary"><strong>竞赛成绩：</strong>团队获操作赛道<strong>综合第四名</strong>。总成绩由线上仿真评测（40%）和现场真机评测（60%）加权计算。</p>
+        <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">赛事官网</a></div>
+        </div>
+      </article>
+    </section>
     <section aria-labelledby="experience">
       <h2 id="experience">科研与产业实习经历</h2>
       <article class="entry">
-        <div class="entry-head"><h3>Velabot AI</h3><p class="date">2026 年 5 月至今</p></div>
+        <div class="entry-head"><h3>远行光年（Velabot AI）</h3><p class="date">2026 年 5 月至今</p></div>
         <p class="role">具身智能算法实习生</p>
         <ul>
-          <li><strong>VLA 训练与部署：</strong>对齐多视角图像与机器人动作数据，针对长程双臂操作微调 π0.5，并在真机上部署和评估策略。</li>
-          <li><strong>实时推理：</strong>在 π0.5 中集成实时动作分块（RTC），使策略推理与动作执行异步进行，并在真机上评估相邻动作片段的连续性。</li>
-          <li><strong>人在环强化学习：</strong>搭建在线强化学习流程，采集人工干预数据，并将其用于后续策略更新。</li>
+          <li><strong>模型训练：</strong>基于真机数据训练 π0.5、GR00T 和 OpenWAM，并在双臂与移动操作任务中评估策略。</li>
+          <li><strong>实时控制：</strong>在 π0.5 中集成实时动作分块（RTC），使策略推理与动作执行异步进行。</li>
+          <li><strong>人在环强化学习：</strong>复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互更新策略的训练流程。</li>
+          <li><strong>论文成果：</strong>基于这段实习的研究工作撰写了两篇论文，一篇已投稿，另一篇正在准备投稿。</li>
         </ul>
         <div class="demo-gallery">
           <figure class="demo">
@@ -128,24 +148,25 @@
         <div class="entry-head"><h3>广东省人工智能与数字经济实验室（深圳）</h3><p class="date">2024 年 9 月至 2025 年 7 月</p></div>
         <p class="role">算法研究实习生</p>
         <ul>
-          <li>实现并评估 OpenVLA、3D Diffusion Policy 等机器人操作策略，开展基线对比与消融实验。</li>
-          <li>设计真机实验流程，参与机械臂与移动平台的搭建和评估，测试抓取、分拣及物料搬运任务。</li>
+          <li><strong>模型研发：</strong>在三维感知与规划任务中评估 OpenVLA、3D Diffusion Policy、FlowPolicy 和 π0 等策略。</li>
+          <li><strong>真机实验：</strong>设计物流机械臂与移动平台实验，在抓取、分拣和搬运任务中评估策略的稳定性与泛化能力。</li>
+          <li><strong>研究成果：</strong>主导 <a href="#research">ForeDiffusion</a> 项目，负责研究问题的提出、策略设计、模型实现与实验评估。论文发表于 AAAI 2026。</li>
         </ul>
       </article>
       <article class="entry">
         <div class="entry-head"><h3>珠海复旦创新研究院</h3><p class="date">2023 年 6 月至 2023 年 8 月</p></div>
-        <p class="role">算法助理工程师 <span>· 大数据与智能计算研究所</span></p>
+        <p class="role">算法助理工程师</p>
         <ul>
-          <li>使用 Python 和 OpenCV 进行图像预处理与数据增强，并在 PyTorch 和 Darknet 中训练、评估目标检测模型。</li>
-          <li>参与视频行为识别实验，研究如何结合高斯混合模型与卷积运算检测并分类目标行为。</li>
+          <li><strong>目标检测：</strong>使用 Python 和 OpenCV 进行图像预处理与数据增强，并在 PyTorch 和 Darknet 中训练、评估目标检测模型。</li>
+          <li><strong>视频行为识别：</strong>参与视频行为识别实验，研究如何结合高斯混合模型与卷积运算检测并分类目标行为。</li>
         </ul>
       </article>
     </section>
     <section aria-labelledby="awards">
       <h2 id="awards">荣誉与奖项</h2>
       <ul class="awards">
-        <li><strong>IROS 2025 研讨会机器人学习挑战赛</strong><span>视觉语言操作赛道 · 团队总排名第 4</span></li>
         <li><strong>深圳大学学业奖学金</strong><span>2025 年、2026 年</span></li>
+        <li><strong>大湾区大学学业奖学金</strong><span>2025 年、2026 年</span></li>
       </ul>
     </section>
   </main>

@@ -42,7 +42,7 @@
       </section>
     </header>
     <nav aria-label="On this page">
-      <a href="#research">Publications</a><a href="#submitted">Submitted Manuscripts</a><a href="#experience">Experience</a><a href="#awards">Honors &amp; Awards</a>
+      <a href="#research">Publications</a><a href="#submitted">Submitted Manuscripts</a><a href="#challenges">Robotics Challenges</a><a href="#experience">Experience</a><a href="#awards">Honors &amp; Awards</a>
     </nav>
     <section aria-labelledby="research">
       <h2 id="research">Publications</h2>
@@ -54,8 +54,8 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
-          <p class="summary">I helped design and implement ForeDiffusion, a diffusion policy that anticipates what the robot will see next. Given two consecutive point clouds and the corresponding robot states, it predicts features of the next observation. Both the current and predicted features condition each action denoising step. During training, the next observation in the expert demonstration provides the prediction target.</p>
-          <p class="summary">I ran baseline comparisons and ablations on Adroit and MetaWorld. Across the evaluated simulation tasks, ForeDiffusion achieved an average success rate of <strong>80.56%</strong>, compared with 74.81% for the strongest baseline, SDM Policy.</p>
+          <p class="summary">I led the ForeDiffusion project and designed and implemented its future-view-conditioned diffusion policy. Given two consecutive point clouds and the corresponding robot states, it predicts features of the next observation. Both the current and predicted features condition each action denoising step. During training, the next observation in the expert demonstration provides the prediction target.</p>
+          <p class="summary">I designed and ran the evaluation on Adroit and MetaWorld, including baseline comparisons and ablation studies. Across the evaluated simulation tasks, ForeDiffusion achieved an average success rate of <strong>80.56%</strong>, compared with 74.81% for the strongest baseline, SDM Policy.</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">Paper</a><a href="https://arxiv.org/abs/2601.12925">Preprint</a><a href="https://github.com/xwz-z/ForeDiffusion">Code</a></div>
         </div>
       </article>
@@ -81,15 +81,35 @@
         </div>
       </article>
     </section>
+    <section aria-labelledby="challenges">
+      <h2 id="challenges">Robotics Challenges</h2>
+      <article class="publication">
+        <div>
+          <figure class="challenge-figure">
+            <a class="plate" href="iros-tabletop.jpg" aria-label="Tabletop manipulation on the physical robot"><img class="overview" src="iros-tabletop.jpg" width="1200" height="900" alt="Tabletop manipulation on the physical robot"></a>
+            <figcaption>Tabletop manipulation on the physical robot</figcaption>
+          </figure>
+        </div>
+        <div>
+        <p class="venue">IROS 2025 Workshop</p>
+        <div class="entry-head"><h3>Challenge of Multimodal Robot Learning in InternUtopia and Real World</h3><p class="date">Oct 2025</p></div>
+        <p class="role">Vision-Language Manipulation in Open Tabletop Environments</p>
+        <p class="summary"><strong>Policy.</strong> The fine-tuned GR00T policy predicts robot arm actions from visual observations of the tabletop and a natural-language instruction.</p>
+        <p class="summary"><strong>Competition result.</strong> The team placed <strong>4th overall in the manipulation track</strong>. The final ranking combined online simulation (40%) and onsite real-robot evaluation (60%).</p>
+        <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">Challenge website</a></div>
+        </div>
+      </article>
+    </section>
     <section aria-labelledby="experience">
       <h2 id="experience">Research &amp; Industry Experience</h2>
       <article class="entry">
         <div class="entry-head"><h3>Velabot AI</h3><p class="date">May 2026 – Present</p></div>
         <p class="role">Embodied AI Algorithm Intern</p>
         <ul>
-          <li><strong>VLA training and deployment. </strong>Aligned multi-view images with robot actions, fine-tuned π0.5 for long-horizon bimanual manipulation, and deployed and evaluated the policy on physical robots.</li>
-          <li><strong>Real-time inference. </strong>Integrated Real-Time Chunking (RTC) into π0.5 to run inference asynchronously with action execution and evaluated motion continuity across chunk boundaries on physical robots.</li>
-          <li><strong>Human-in-the-loop reinforcement learning. </strong>Built an online reinforcement learning workflow that collects human interventions and uses them to update the policy.</li>
+          <li><strong>Model training.</strong> Trained and evaluated π0.5, GR00T, and OpenWAM on real-robot data for bimanual and mobile manipulation.</li>
+          <li><strong>Real-time control.</strong> Integrated Real-Time Chunking (RTC) into π0.5 so the robot could execute one action chunk while the policy predicted the next.</li>
+          <li><strong>Human-in-the-loop RL.</strong> Reproduced HIL-SERL and RLT and built a training loop that uses human interventions and online robot interactions to update the policy.</li>
+          <li><strong>Manuscripts.</strong> This internship has led to two manuscripts. One has been submitted, and the other is being prepared for submission.</li>
         </ul>
         <div class="demo-gallery">
           <figure class="demo">
@@ -128,24 +148,25 @@
         <div class="entry-head"><h3>Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen)</h3><p class="date">Sep 2024 – Jul 2025</p></div>
         <p class="role">Algorithm Research Intern</p>
         <ul>
-          <li>Implemented and evaluated manipulation policies, including OpenVLA and 3D Diffusion Policy, and ran baseline comparisons and ablations.</li>
-          <li>Designed real-robot experiments and helped set up and evaluate robotic arms and mobile platforms for grasping, sorting, and material handling.</li>
+          <li><strong>Policy evaluation.</strong> Evaluated OpenVLA, 3D Diffusion Policy, FlowPolicy, and π0 on tasks involving 3D perception and planning.</li>
+          <li><strong>Real-robot experiments.</strong> Designed experiments with logistics robot arms and mobile platforms to assess policy stability and generalization in grasping, sorting, and material handling.</li>
+          <li><strong>Research outcome.</strong> Led <a href="#research">ForeDiffusion</a> from the initial research question through policy design, implementation, and evaluation. The paper was published at AAAI 2026.</li>
         </ul>
       </article>
       <article class="entry">
         <div class="entry-head"><h3>Zhuhai Fudan Innovation Institute</h3><p class="date">Jun 2023 – Aug 2023</p></div>
-        <p class="role">Assistant Algorithm Engineer <span>· Institute of Big Data and Intelligent Computing</span></p>
+        <p class="role">Assistant Algorithm Engineer</p>
         <ul>
-          <li>Used Python and OpenCV for image preprocessing and augmentation. Trained and evaluated object detectors in PyTorch and Darknet.</li>
-          <li>Investigated how Gaussian mixture models and convolutions could be combined to detect and classify behavior in video.</li>
+          <li><strong>Object detection.</strong> Used Python and OpenCV for image preprocessing and augmentation. Trained and evaluated object detectors in PyTorch and Darknet.</li>
+          <li><strong>Video behavior recognition.</strong> Investigated how Gaussian mixture models and convolutions could be combined to detect and classify behavior in video.</li>
         </ul>
       </article>
     </section>
     <section aria-labelledby="awards">
       <h2 id="awards">Honors &amp; Awards</h2>
       <ul class="awards">
-        <li><strong>IROS 2025 Workshop Robot Learning Challenge</strong><span>Vision-Language Manipulation Track · 4th overall (team)</span></li>
         <li><strong>Shenzhen University Academic Scholarship</strong><span>2025 and 2026</span></li>
+        <li><strong>Great Bay University Academic Scholarship</strong><span>2025 and 2026</span></li>
       </ul>
     </section>
   </main>
