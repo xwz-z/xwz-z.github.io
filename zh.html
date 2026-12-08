@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="谢伟泽的学术主页，介绍机器人操作中的动作生成研究、学术论文和实习经历。">
   <title>Weize Xie（谢伟泽） ｜机器人学习</title>
+  <link rel="icon" href="assets/favicon.ico?v=szu">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -39,6 +40,7 @@
         <h2 id="interests-heading">研究方向</h2>
         <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，关注生成式策略、视觉–语言–动作模型（VLA）与世界动作模型（WAM）的交叉问题。</p>
         <p>我尤其关心，如何表征多模态观测、任务意图以及物理环境接下来的变化，让机器人根据持续获得的反馈调整动作。我希望将基础模型的先验知识与表征学习相结合，使机器人在开放环境中也能将习得的操作能力迁移到新场景。</p>
+        <p>贯穿这些工作的一个问题是，当同一场景容许多种操作目标时，预测到的未来场景中，哪些特征能帮助机器人选对下一步动作？</p>
       </section>
     </header>
     <nav aria-label="页内导航">
@@ -55,7 +57,7 @@
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 共同第一作者）</span></p>
           <p class="summary">我主导了 ForeDiffusion 项目，设计并实现了以未来观测为条件的扩散策略。该策略从连续两帧点云及对应的机器人状态中预测下一帧观测的特征，再将当前特征与预测特征一同用于每一步动作去噪。训练时，我们用专家演示中实际出现的下一帧观测特征监督预测。</p>
-          <p class="summary">我设计并完成了 Adroit 和 MetaWorld 上的实验评估，包括基线对比与消融实验。在所评估的仿真任务中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，表现最好的基线 SDM Policy 为 74.81%。</p>
+          <p class="summary">我设计并完成了 Adroit 和 MetaWorld 上的实验评估。在 MetaWorld 消融中，将预测特征加入去噪网络的输入端，平均成功率从 50.5% 提升至 67.7%。改在网络中段注入时，平均成功率为 70.3%。在所评估的仿真任务中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，表现最好的基线 SDM Policy 为 74.81%。</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">正式论文</a><a href="https://arxiv.org/abs/2601.12925">预印本</a><a href="https://github.com/xwz-z/ForeDiffusion">代码</a></div>
         </div>
       </article>
@@ -69,7 +71,7 @@
         <div>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">同一场景可以对应多项任务。指令变了，机器人却可能仍然伸手去拿熟悉的物体。为此，我提出 ForeIntent，让视频预测与动作生成共享同一个任务意图表征。我将其中的空间标记与未来相机画面里的位置一一对应，并训练每个标记预测对应位置的视觉特征。</p>
+          <p class="summary">指令要求把奶油奶酪放进碗里，基线策略却移动了碗。两件物体都与指令相关，但机器人需要分清该拿起哪一件。我提出 ForeIntent，让视频预测与动作生成共享同一个任务意图表征。我将其中的空间标记与未来相机画面里的位置一一对应，并训练每个标记预测对应位置的视觉特征。</p>
           <p class="summary">引入 ForeIntent 后，两种基础模型在 LIBERO-Plus 和 VLABench 上的成功率均有提升。在 LIBERO-Plus 上，Fast-WAM 从 <strong>50.0% 提高到 77.9%</strong>，OpenWAM-α 从 <strong>69.2% 提高到 74.1%</strong>。</p>
           <details>
             <summary>模型结构</summary>

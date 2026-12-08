@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Weize Xie’s research on embodied AI and robot manipulation, including publications, submitted manuscripts, and research experience.">
   <title>Weize Xie（谢伟泽） | Robot Learning</title>
+  <link rel="icon" href="assets/favicon.ico?v=szu">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -39,6 +40,7 @@
         <h2 id="interests-heading">Research Interests</h2>
         <p>My research focuses on <strong>Embodied AI and Robot Manipulation</strong>, at the intersection of generative policies, Vision-Language-Action Models (VLAs), and World Action Models (WAMs).</p>
         <p>I am particularly interested in how to represent multimodal observations, task intent, and future physical dynamics to effectively drive closed-loop action—bridging foundation priors with principled representation learning toward generalizable, open-world manipulation.</p>
+        <p>Across my work, I ask which features of a predicted future help a robot choose its next action, especially when the same scene admits several possible goals.</p>
       </section>
     </header>
     <nav aria-label="On this page">
@@ -55,7 +57,7 @@
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
           <p class="summary">I led the ForeDiffusion project and designed and implemented its future-view-conditioned diffusion policy. Given two consecutive point clouds and the corresponding robot states, it predicts features of the next observation. Both the current and predicted features condition each action denoising step. During training, the next observation in the expert demonstration provides the prediction target.</p>
-          <p class="summary">I designed and ran the evaluation on Adroit and MetaWorld, including baseline comparisons and ablation studies. Across the evaluated simulation tasks, ForeDiffusion achieved an average success rate of <strong>80.56%</strong>, compared with 74.81% for the strongest baseline, SDM Policy.</p>
+          <p class="summary">I designed and ran the evaluation on Adroit and MetaWorld. In my MetaWorld ablation, adding predicted features at the input of the denoising U-Net raised average success from 50.5% to 67.7%. Injecting them midway gave 70.3%. Across the evaluated simulation tasks, ForeDiffusion achieved an average success rate of <strong>80.56%</strong>, compared with 74.81% for the strongest baseline, SDM Policy.</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">Paper</a><a href="https://arxiv.org/abs/2601.12925">Preprint</a><a href="https://github.com/xwz-z/ForeDiffusion">Code</a></div>
         </div>
       </article>
@@ -69,7 +71,7 @@
         <div>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">In a scene that supports several tasks, a robot may reach for a familiar object even when the instruction changes. I introduced ForeIntent, a shared representation of task intent for video prediction and action generation. Each spatial token is anchored to a location in a future camera view and trained to predict the visual features at that location.</p>
+          <p class="summary">Asked to put the cream cheese in the bowl, a baseline policy moves the bowl. Both objects are relevant to the instruction, but the action depends on which one the robot should pick up. I introduced ForeIntent, a shared representation of task intent for video prediction and action generation. Each spatial token is anchored to a location in a future camera view and trained to predict the visual features at that location.</p>
           <p class="summary">ForeIntent improved success rates for both backbones on LIBERO-Plus and VLABench. On LIBERO-Plus, success rose from <strong>50.0% to 77.9%</strong> for Fast-WAM and from <strong>69.2% to 74.1%</strong> for OpenWAM-α.</p>
           <details>
             <summary>Model architecture</summary>
