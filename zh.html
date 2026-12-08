@@ -13,13 +13,26 @@
 <body>
   <main>
     <nav class="language-switch" aria-label="语言"><a lang="en" hreflang="en" href="index.html">English</a><span lang="zh-CN" aria-current="page">中文</span></nav>
-    <header class="intro">
+    <nav class="section-nav" aria-label="页内目录">
+      <span class="nav-caption">页内目录</span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">页内目录</button>
+      <div class="section-links" id="section-links">
+        <a href="#about">个人简介</a>
+        <a href="#research">已发表论文</a>
+          <a href="#submitted">在投论文</a>
+          <a href="#challenges">机器人竞赛</a>
+          <a href="#experience">实习经历</a>
+          <a href="#awards">荣誉与奖项</a>
+      </div>
+    </nav>
+    <div class="page-content">
+    <header class="intro" id="about">
       <div class="identity">
         <h1>Weize Xie<span class="name-zh" lang="zh-CN">（谢伟泽）</span></h1>
         <p class="bio">我在深圳大学攻读人工智能硕士学位，目前在远行光年（Velabot AI）担任具身智能算法实习生。</p>
         <p class="bio">此前，我曾在大湾区大学接受联合科研培养，并在广东省人工智能与数字经济实验室（深圳）和珠海复旦创新研究院实习。</p>
         <address class="contact">
-          <a href="mailto:xxxwwwzzz77@gmail.com">
+          <span class="email-address">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 18">
               <path fill="#4285f4" d="M1.64 18h3.82V7.9L0 3.82v12.54C0 17.27.73 18 1.64 18Z"/>
               <path fill="#34a853" d="M18.54 18h3.82c.91 0 1.64-.73 1.64-1.64V3.82L18.54 7.9Z"/>
@@ -27,13 +40,18 @@
               <path fill="#ea4335" d="M5.46 7.91v-6L12 6.82l6.54-4.91v6L12 12.82Z"/>
               <path fill="#c5221f" d="M0 2.18v1.64l5.46 4.09v-6L3.93.22C2.31-.99 0 .16 0 2.18Z"/>
             </svg>
-            xxxwwwzzz77@gmail.com</a>
-          <a href="https://github.com/xwz-z">
+            xxxwwwzzz77@gmail.com</span>
+          <a href="https://github.com/xwz-z" aria-label="GitHub · @xwz-z" title="GitHub · @xwz-z">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="#181717">
-              <rect width="16" height="16" rx="3.5"/>
-              <circle cx="8" cy="8" r="7.9" fill="#fff"/>
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            GitHub · @xwz-z</a>
+            GitHub</a>
+          <a href="https://xwz-z.github.io/zh.html">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"/>
+              <ellipse cx="12" cy="12" rx="4" ry="9"/>
+              <path d="M3 12h18"/>
+            </svg>
+            Page</a>
         </address>
       </div>
       <section class="interests" aria-labelledby="interests-heading" lang="zh-CN">
@@ -43,9 +61,6 @@
         <p>贯穿这些工作的一个问题是，当同一场景容许多种操作目标时，预测到的未来场景中，哪些特征能帮助机器人选对下一步动作？</p>
       </section>
     </header>
-    <nav aria-label="页内导航">
-      <a href="#research">已发表论文</a><a href="#submitted">在投论文</a><a href="#challenges">机器人竞赛</a><a href="#experience">实习经历</a><a href="#awards">荣誉与奖项</a>
-    </nav>
     <section aria-labelledby="research">
       <h2 id="research">已发表论文</h2>
       <article class="publication">
@@ -56,8 +71,13 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 共同第一作者）</span></p>
-          <p class="summary">我主导了 ForeDiffusion 项目，设计并实现了以未来观测为条件的扩散策略。该策略从连续两帧点云及对应的机器人状态中预测下一帧观测的特征，再将当前特征与预测特征一同用于每一步动作去噪。训练时，我们用专家演示中实际出现的下一帧观测特征监督预测。</p>
-          <p class="summary">我设计并完成了 Adroit 和 MetaWorld 上的实验评估。在 MetaWorld 消融中，将预测特征加入去噪网络的输入端，平均成功率从 50.5% 提升至 67.7%。改在网络中段注入时，平均成功率为 70.3%。在所评估的仿真任务中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，表现最好的基线 SDM Policy 为 74.81%。</p>
+          <p class="summary">扩散策略根据最近的观测生成动作。ForeDiffusion 进一步考察，如果策略能预判场景下一步的变化，这份预判能否帮助它选好当前动作？</p>
+          <ul class="contributions">
+            <li><strong>未来观测引导的动作去噪。</strong> 策略根据连续两帧点云和对应的机器人状态预测下一帧观测特征，在每一步去噪时结合当前与预测特征，逐步修正动作序列。</li>
+            <li><strong>未来预测与动作去噪的联合监督。</strong> 同一条专家演示提供两个训练目标。去噪网络学习去除专家动作中的噪声，预测器则学习逼近下一帧的实际观测特征。</li>
+            <li><strong>复杂操作任务上的收益。</strong> 在 MetaWorld 的 12 项复杂任务上，平均成功率达到 <strong>71%</strong>，比 3D Diffusion Policy 的 48% 高出 23 个百分点。</li>
+          </ul>
+          <p class="summary">在 Adroit 和 MetaWorld 的仿真评测中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，SDM Policy 为 74.81%。这些结果支持将一步观测预测作为动作生成的条件。</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">正式论文</a><a href="https://arxiv.org/abs/2601.12925">预印本</a><a href="https://github.com/xwz-z/ForeDiffusion">代码</a></div>
         </div>
       </article>
@@ -71,15 +91,13 @@
         <div>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">指令要求把奶油奶酪放进碗里，基线策略却移动了碗。两件物体都与指令相关，但机器人需要分清该拿起哪一件。我提出 ForeIntent，让视频预测与动作生成共享同一个任务意图表征。我将其中的空间标记与未来相机画面里的位置一一对应，并训练每个标记预测对应位置的视觉特征。</p>
-          <p class="summary">引入 ForeIntent 后，两种基础模型在 LIBERO-Plus 和 VLABench 上的成功率均有提升。在 LIBERO-Plus 上，Fast-WAM 从 <strong>50.0% 提高到 77.9%</strong>，OpenWAM-α 从 <strong>69.2% 提高到 74.1%</strong>。</p>
-          <details>
-            <summary>模型结构</summary>
-            <figure class="method">
-              <a href="assets/publications/intentwam/intentwam-method.png" aria-label="查看 IntentWAM 模型结构原图"><img src="assets/publications/intentwam/intentwam-method.png" width="2063" height="763" alt="ForeIntent 对任务、当前观测和机器人状态进行编码。预测头用未来观测监督网格标记，这些标记同时为视频预测和动作生成提供条件。"></a>
-              <figcaption>每生成一段动作序列，模型计算一次 ForeIntent，并用它同时指导视频预测与动作生成。</figcaption>
-            </figure>
-          </details>
+          <p class="summary">同一场景可以有多种合理的未来。IntentWAM 先根据指令形成任务意图，再让视频预测与动作生成共同使用这份意图，使两者指向任务要求的场景变化。</p>
+          <ul class="contributions">
+            <li><strong>去噪前形成共享任务意图。</strong> 每生成一个动作片段，模型先将指令、当前观测和机器人状态编码为 ForeIntent，再以它作为视频预测和动作生成唯一的任务条件。</li>
+            <li><strong>锚定未来时空位置的意图表征。</strong> 大部分意图标记按网格分布在各相机视角的未来帧上。训练时，每个网格标记预测对应位置的视觉特征，使任务意图与预期变化发生的时间和位置相联系。</li>
+            <li><strong>跨 WAM 骨干的验证。</strong> Fast-WAM 和 OpenWAM-α 在 LIBERO-Plus 与 VLABench 上均有提升。在 LIBERO-Plus 上，两者的成功率分别从 <strong>50.0% 升至 77.9%</strong>、从 <strong>69.2% 升至 74.1%</strong>。</li>
+          </ul>
+          <p class="summary">两种骨干上的结果表明，即使底层 WAM 架构不同，对预期未来的共享表征仍能为动作生成提供有效的任务条件。</p>
         </div>
       </article>
     </section>
@@ -95,9 +113,7 @@
         <div>
         <p class="venue">IROS 2025 Workshop</p>
         <div class="entry-head"><h3>面向开放环境的多模态机器人操作学习研究</h3><p class="date">2025 年 10 月</p></div>
-        <p class="role">开放桌面环境中的视觉语言操作赛道</p>
-        <p class="summary"><strong>操作策略：</strong>微调后的 GR00T 策略以桌面场景的视觉观测和自然语言指令为输入，预测机械臂动作。</p>
-        <p class="summary"><strong>竞赛成绩：</strong>团队获操作赛道<strong>综合第四名</strong>。总成绩由线上仿真评测（40%）和现场真机评测（60%）加权计算。</p>
+        <p class="summary">团队微调 GR00T 策略，使机械臂能根据桌面视觉观测和自然语言指令执行操作。在视觉语言操作赛道，团队获<strong>综合第四名</strong>。线上仿真与现场真机评测分别占总分的 40% 和 60%。</p>
         <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">赛事官网</a></div>
         </div>
       </article>
@@ -171,6 +187,7 @@
         <li><strong>大湾区大学学业奖学金</strong><span>2025 年、2026 年</span></li>
       </ul>
     </section>
+    </div>
   </main>
   <dialog class="demo-viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
@@ -179,6 +196,7 @@
     </div>
     <div class="viewer-screen"></div>
   </dialog>
+  <script src="assets/js/section-nav.js" defer></script>
   <script src="assets/js/demo-viewer.js" defer></script>
 </body>
 </html>

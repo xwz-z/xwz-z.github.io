@@ -13,13 +13,26 @@
 <body>
   <main>
     <nav class="language-switch" aria-label="Language"><span lang="en" aria-current="page">English</span><a lang="zh-CN" hreflang="zh-CN" href="zh.html">中文</a></nav>
-    <header class="intro">
+    <nav class="section-nav" aria-label="On this page">
+      <span class="nav-caption">On this page</span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">On this page</button>
+      <div class="section-links" id="section-links">
+        <a href="#about">About</a>
+        <a href="#research">Publications</a>
+          <a href="#submitted">Submitted Manuscripts</a>
+          <a href="#challenges">Robotics Challenges</a>
+          <a href="#experience">Experience</a>
+          <a href="#awards">Honors &amp; Awards</a>
+      </div>
+    </nav>
+    <div class="page-content">
+    <header class="intro" id="about">
       <div class="identity">
         <h1>Weize Xie<span class="name-zh" lang="zh-CN">（谢伟泽）</span></h1>
         <p class="bio">I am a master’s student in Artificial Intelligence at Shenzhen University and an Embodied AI Algorithm Intern at Velabot AI.</p>
         <p class="bio">Previously, I took part in a joint research training program at Great Bay University and interned at the Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen) and the Zhuhai Fudan Innovation Institute.</p>
         <address class="contact">
-          <a href="mailto:xxxwwwzzz77@gmail.com">
+          <span class="email-address">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 18">
               <path fill="#4285f4" d="M1.64 18h3.82V7.9L0 3.82v12.54C0 17.27.73 18 1.64 18Z"/>
               <path fill="#34a853" d="M18.54 18h3.82c.91 0 1.64-.73 1.64-1.64V3.82L18.54 7.9Z"/>
@@ -27,13 +40,18 @@
               <path fill="#ea4335" d="M5.46 7.91v-6L12 6.82l6.54-4.91v6L12 12.82Z"/>
               <path fill="#c5221f" d="M0 2.18v1.64l5.46 4.09v-6L3.93.22C2.31-.99 0 .16 0 2.18Z"/>
             </svg>
-            xxxwwwzzz77@gmail.com</a>
-          <a href="https://github.com/xwz-z">
+            xxxwwwzzz77@gmail.com</span>
+          <a href="https://github.com/xwz-z" aria-label="GitHub · @xwz-z" title="GitHub · @xwz-z">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="#181717">
-              <rect width="16" height="16" rx="3.5"/>
-              <circle cx="8" cy="8" r="7.9" fill="#fff"/>
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            GitHub · @xwz-z</a>
+            GitHub</a>
+          <a href="https://xwz-z.github.io/">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"/>
+              <ellipse cx="12" cy="12" rx="4" ry="9"/>
+              <path d="M3 12h18"/>
+            </svg>
+            Page</a>
         </address>
       </div>
       <section class="interests" aria-labelledby="interests-heading">
@@ -43,9 +61,6 @@
         <p>Across my work, I ask which features of a predicted future help a robot choose its next action, especially when the same scene admits several possible goals.</p>
       </section>
     </header>
-    <nav aria-label="On this page">
-      <a href="#research">Publications</a><a href="#submitted">Submitted Manuscripts</a><a href="#challenges">Robotics Challenges</a><a href="#experience">Experience</a><a href="#awards">Honors &amp; Awards</a>
-    </nav>
     <section aria-labelledby="research">
       <h2 id="research">Publications</h2>
       <article class="publication">
@@ -56,8 +71,13 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
-          <p class="summary">I led the ForeDiffusion project and designed and implemented its future-view-conditioned diffusion policy. Given two consecutive point clouds and the corresponding robot states, it predicts features of the next observation. Both the current and predicted features condition each action denoising step. During training, the next observation in the expert demonstration provides the prediction target.</p>
-          <p class="summary">I designed and ran the evaluation on Adroit and MetaWorld. In my MetaWorld ablation, adding predicted features at the input of the denoising U-Net raised average success from 50.5% to 67.7%. Injecting them midway gave 70.3%. Across the evaluated simulation tasks, ForeDiffusion achieved an average success rate of <strong>80.56%</strong>, compared with 74.81% for the strongest baseline, SDM Policy.</p>
+          <p class="summary">Can a one-step visual forecast guide a robot’s next move? ForeDiffusion conditions action generation on the scene it expects to see next.</p>
+          <ul class="contributions">
+            <li><strong>Foresight-conditioned action denoising.</strong> The policy predicts next-frame features from two consecutive point clouds and robot states. Current and predicted features guide every step of action denoising.</li>
+            <li><strong>Joint supervision of foresight and action.</strong> Expert actions supervise denoising, while the observed next-frame features supervise the visual forecast.</li>
+            <li><strong>Gains on complex manipulation tasks.</strong> Across 12 challenging MetaWorld tasks, average success reached <strong>71%</strong>, compared with 48% for 3D Diffusion Policy.</li>
+          </ul>
+          <p class="summary">Conditioning on a one-step forecast yielded <strong>80.56%</strong> average success across Adroit and MetaWorld, versus 74.81% for SDM Policy.</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">Paper</a><a href="https://arxiv.org/abs/2601.12925">Preprint</a><a href="https://github.com/xwz-z/ForeDiffusion">Code</a></div>
         </div>
       </article>
@@ -71,15 +91,13 @@
         <div>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">Asked to put the cream cheese in the bowl, a baseline policy moves the bowl. Both objects are relevant to the instruction, but the action depends on which one the robot should pick up. I introduced ForeIntent, a shared representation of task intent for video prediction and action generation. Each spatial token is anchored to a location in a future camera view and trained to predict the visual features at that location.</p>
-          <p class="summary">ForeIntent improved success rates for both backbones on LIBERO-Plus and VLABench. On LIBERO-Plus, success rose from <strong>50.0% to 77.9%</strong> for Fast-WAM and from <strong>69.2% to 74.1%</strong> for OpenWAM-α.</p>
-          <details>
-            <summary>Model architecture</summary>
-            <figure class="method">
-              <a href="assets/publications/intentwam/intentwam-method.png" aria-label="View the full IntentWAM architecture diagram"><img src="assets/publications/intentwam/intentwam-method.png" width="2063" height="763" alt="ForeIntent encodes the task, current observations, and robot state. Future observations supervise the spatial tokens that condition video prediction and action generation."></a>
-              <figcaption>The model computes ForeIntent once per action chunk and uses it to condition both video prediction and action generation.</figcaption>
-            </figure>
-          </details>
+          <p class="summary">The same scene can admit several plausible futures. IntentWAM uses the instruction to form a shared intent before predicting either a video or an action, so both can reflect the requested change.</p>
+          <ul class="contributions">
+            <li><strong>Shared intent before denoising.</strong> Once per action chunk, the model encodes the instruction, observation and robot state into ForeIntent. This representation is the sole task condition for both video prediction and action generation.</li>
+            <li><strong>Future-anchored intent tokens.</strong> Most intent tokens occupy a grid across future frames in each camera view. During training, each grid token predicts the visual feature at its assigned position, tying the task to where and when its effects should appear.</li>
+            <li><strong>Compatibility across WAM backbones.</strong> Both Fast-WAM and OpenWAM-α improved on LIBERO-Plus and VLABench. On LIBERO-Plus, success rose from <strong>50.0% to 77.9%</strong> and from <strong>69.2% to 74.1%</strong>, respectively.</li>
+          </ul>
+          <p class="summary">The gains on both backbones suggest that a shared representation of the intended future can guide action even when the underlying WAM architecture changes.</p>
         </div>
       </article>
     </section>
@@ -89,15 +107,13 @@
         <div>
           <figure class="challenge-figure">
             <a class="plate" href="assets/challenges/iros-2025/iros-tabletop.jpg" aria-label="Tabletop manipulation on the physical robot"><img class="overview" src="assets/challenges/iros-2025/iros-tabletop.jpg" width="1200" height="900" alt="Tabletop manipulation on the physical robot"></a>
-            <figcaption>Tabletop manipulation on the physical robot</figcaption>
+            <figcaption>On-site robot trial</figcaption>
           </figure>
         </div>
         <div>
         <p class="venue">IROS 2025 Workshop</p>
         <div class="entry-head"><h3>Challenge of Multimodal Robot Learning in InternUtopia and Real World</h3><p class="date">Oct 2025</p></div>
-        <p class="role">Vision-Language Manipulation in Open Tabletop Environments</p>
-        <p class="summary"><strong>Policy.</strong> The fine-tuned GR00T policy predicts robot arm actions from visual observations of the tabletop and a natural-language instruction.</p>
-        <p class="summary"><strong>Competition result.</strong> The team placed <strong>4th overall in the manipulation track</strong>. The final ranking combined online simulation (40%) and onsite real-robot evaluation (60%).</p>
+        <p class="summary">The team fine-tuned GR00T to generate robot arm actions from tabletop observations and natural-language instructions. The policy earned the team <strong>fourth place overall in the Vision-Language Manipulation track</strong>, with online simulation weighted at 40% and on-site robot trials at 60%.</p>
         <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">Challenge website</a></div>
         </div>
       </article>
@@ -171,6 +187,7 @@
         <li><strong>Great Bay University Academic Scholarship</strong><span>2025 and 2026</span></li>
       </ul>
     </section>
+    </div>
   </main>
   <dialog class="demo-viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
@@ -179,6 +196,7 @@
     </div>
     <div class="viewer-screen"></div>
   </dialog>
+  <script src="assets/js/section-nav.js" defer></script>
   <script src="assets/js/demo-viewer.js" defer></script>
 </body>
 </html>

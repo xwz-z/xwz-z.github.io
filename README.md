@@ -25,7 +25,8 @@ xwz-z.github.io/
 │   │       └── velabot-table.mp4
 │   ├── favicon.ico
 │   ├── js/
-│   │   └── demo-viewer.js
+│   │   ├── demo-viewer.js
+│   │   └── section-nav.js
 │   └── publications/
 │       ├── forediffusion/
 │       │   └── forediffusion.png
@@ -37,7 +38,3 @@ xwz-z.github.io/
 ```
 
 Edit corresponding sections in the English and Chinese pages together. Each demo video shares its filename stem with its JPEG poster.
-
-## Preview and publish
-
-Run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/` or `http://localhost:8000/zh.html`. GitHub Pages serves the root of the `main` branch as a static site. Preserve section IDs when editing so links to individual papers, internships and awards keep working.
