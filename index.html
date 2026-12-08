@@ -13,20 +13,20 @@
 <body>
   <main>
     <nav class="language-switch" aria-label="Language"><span lang="en" aria-current="page">English</span><a lang="zh-CN" hreflang="zh-CN" href="zh.html">中文</a></nav>
-    <nav class="section-nav" aria-label="On this page">
-      <div class="reading-bar" hidden>
-        <div class="reading-inner">
-          <div class="reading-identity">
-            <a class="reading-name" href="#about">Weize Xie<span lang="zh-CN">（谢伟泽）</span></a>
-            <span class="reading-role">Master’s student in AI<span class="reading-school">Shenzhen University</span></span>
-          </div>
-          <div class="reading-email">
-            <button type="button" popovertarget="reading-address" aria-label="Show email address"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
-            <span id="reading-address" popover>xxxwwwzzz77@gmail.com</span>
-          </div>
-          <button class="reading-menu" aria-label="Contents" title="Contents" aria-expanded="false" aria-controls="section-links" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+    <div class="reading-bar" hidden>
+      <div class="reading-inner">
+        <div class="reading-identity">
+          <a class="reading-name" href="#about">Weize Xie<span lang="zh-CN">（谢伟泽）</span></a>
+          <span class="reading-role">Master’s student in Artificial Intelligence at Shenzhen University</span>
         </div>
+        <div class="reading-email">
+          <button type="button" popovertarget="reading-address" aria-label="Show email address"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
+          <span id="reading-address" popover>xxxwwwzzz77@gmail.com</span>
+        </div>
+        <button class="reading-menu" aria-label="Contents" title="Contents" aria-expanded="false" aria-controls="section-links" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
       </div>
+    </div>
+    <nav class="section-nav" aria-label="On this page">
       <span class="nav-caption">On this page</span>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">On this page</button>
       <div class="section-links" id="section-links">
@@ -71,7 +71,7 @@
         <h2 id="interests-heading">Research Interests</h2>
         <p>My research focuses on <strong>Embodied AI and Robot Manipulation</strong>, at the intersection of generative policies, Vision-Language-Action Models (VLAs), and World Action Models (WAMs).</p>
         <p>I am particularly interested in how to represent multimodal observations, task intent, and future physical dynamics to effectively drive closed-loop action—bridging foundation priors with principled representation learning toward generalizable, open-world manipulation.</p>
-        <p>Across my work, I ask which features of a predicted future help a robot choose its next action, especially when the same scene admits several possible goals.</p>
+        <p>Across these projects, I ask what information in future observations helps a robot generate actions and how to represent that information to guide its next decision.</p>
       </section>
     </header>
     <section aria-labelledby="research">
@@ -88,9 +88,9 @@
           <ul class="contributions">
             <li><strong>Foresight-conditioned action denoising.</strong> The policy predicts next-frame features from two consecutive point clouds and robot states. Current and predicted features guide every step of action denoising.</li>
             <li><strong>Joint supervision of foresight and action.</strong> Expert actions supervise denoising, while the observed next-frame features supervise the visual forecast.</li>
-            <li><strong>Gains on complex manipulation tasks.</strong> Across 12 challenging MetaWorld tasks, average success reached <strong>71%</strong>, compared with 48% for 3D Diffusion Policy.</li>
+            <li><strong>Gains on manipulation benchmarks.</strong> Across the Adroit and MetaWorld simulations, ForeDiffusion achieved an average success rate of <strong>80.56%</strong>, 5.75 percentage points above the strongest baseline, SDM Policy (74.81%).</li>
           </ul>
-          <p class="summary">Conditioning on a one-step forecast yielded <strong>80.56%</strong> average success across Adroit and MetaWorld, versus 74.81% for SDM Policy.</p>
+          <p class="summary">On 12 challenging MetaWorld tasks, ForeDiffusion achieved <strong>71%</strong> average success, 23 percentage points above 3D Diffusion Policy (48%). These results support conditioning action generation on predicted next-step observation features.</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">Paper</a><a href="https://arxiv.org/abs/2601.12925">Preprint</a><a href="https://github.com/xwz-z/ForeDiffusion">Code</a></div>
         </div>
       </article>
@@ -104,9 +104,9 @@
         <div>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">The same scene can admit several plausible futures. IntentWAM uses the instruction to form a shared intent before predicting either a video or an action, so both can reflect the requested change.</p>
+          <p class="summary">What needs to change in the scene for the robot to accomplish its task? IntentWAM learns a spatiotemporal representation, ForeIntent, from current multi-view observations, the robot state, and the task instruction. Supervision from future visual features gives video prediction and action generation a shared representation of the intended change.</p>
           <ul class="contributions">
-            <li><strong>Shared intent before denoising.</strong> Once per action chunk, the model encodes the instruction, observation and robot state into ForeIntent. This representation is the sole task condition for both video prediction and action generation.</li>
+            <li><strong>A shared task representation for video and action.</strong> Before denoising each action chunk, the model uses learnable queries to extract ForeIntent. Both video prediction and action generation use ForeIntent as their sole task condition.</li>
             <li><strong>Future-anchored intent tokens.</strong> Most intent tokens occupy a grid across future frames in each camera view. During training, each grid token predicts the visual feature at its assigned position, tying the task to where and when its effects should appear.</li>
             <li><strong>Compatibility across WAM backbones.</strong> Both Fast-WAM and OpenWAM-α improved on LIBERO-Plus and VLABench. On LIBERO-Plus, success rose from <strong>50.0% to 77.9%</strong> and from <strong>69.2% to 74.1%</strong>, respectively.</li>
           </ul>

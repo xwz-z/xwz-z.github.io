@@ -13,7 +13,7 @@
     const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const active = atEnd ? sections[sections.length - 1] : current || sections[0];
     if (bar) {
-      bar.hidden = compact.matches && identity.getBoundingClientRect().bottom > 0;
+      bar.hidden = identity.getBoundingClientRect().bottom > 0;
       if (bar.hidden || !compact.matches) closeMenu();
       if (bar.hidden && address.hasAttribute('popover')) address.hidePopover?.();
       address.toggleAttribute('popover', compact.matches);

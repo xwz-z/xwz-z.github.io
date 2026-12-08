@@ -13,20 +13,20 @@
 <body>
   <main>
     <nav class="language-switch" aria-label="语言"><a lang="en" hreflang="en" href="index.html">English</a><span lang="zh-CN" aria-current="page">中文</span></nav>
-    <nav class="section-nav" aria-label="页内目录">
-      <div class="reading-bar" hidden>
-        <div class="reading-inner">
-          <div class="reading-identity">
-            <a class="reading-name" href="#about">Weize Xie<span lang="zh-CN">（谢伟泽）</span></a>
-            <span class="reading-role">人工智能硕士在读<span class="reading-school">深圳大学</span></span>
-          </div>
-          <div class="reading-email">
-            <button type="button" popovertarget="reading-address" aria-label="显示邮箱地址"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
-            <span id="reading-address" popover>xxxwwwzzz77@gmail.com</span>
-          </div>
-          <button class="reading-menu" aria-label="目录" title="目录" aria-expanded="false" aria-controls="section-links" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+    <div class="reading-bar" hidden>
+      <div class="reading-inner">
+        <div class="reading-identity">
+          <a class="reading-name" href="#about">Weize Xie<span lang="zh-CN">（谢伟泽）</span></a>
+          <span class="reading-role">深圳大学人工智能硕士在读</span>
         </div>
+        <div class="reading-email">
+          <button type="button" popovertarget="reading-address" aria-label="显示邮箱地址"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
+          <span id="reading-address" popover>xxxwwwzzz77@gmail.com</span>
+        </div>
+        <button class="reading-menu" aria-label="目录" title="目录" aria-expanded="false" aria-controls="section-links" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
       </div>
+    </div>
+    <nav class="section-nav" aria-label="页内目录">
       <span class="nav-caption">页内目录</span>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">页内目录</button>
       <div class="section-links" id="section-links">
@@ -71,7 +71,7 @@
         <h2 id="interests-heading">研究方向</h2>
         <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，关注生成式策略、视觉–语言–动作模型（VLA）与世界动作模型（WAM）的交叉问题。</p>
         <p>我尤其关心，如何表征多模态观测、任务意图以及物理环境接下来的变化，让机器人根据持续获得的反馈调整动作。我希望将基础模型的先验知识与表征学习相结合，使机器人在开放环境中也能将习得的操作能力迁移到新场景。</p>
-        <p>贯穿这些工作的一个问题是，当同一场景容许多种操作目标时，预测到的未来场景中，哪些特征能帮助机器人选对下一步动作？</p>
+        <p>贯穿这些工作的一个问题是：未来观测中的哪些信息有助于机器人生成动作，又该如何表示这些信息来指导当前决策？</p>
       </section>
     </header>
     <section aria-labelledby="research">
@@ -88,9 +88,9 @@
           <ul class="contributions">
             <li><strong>未来观测引导的动作去噪。</strong> 策略根据连续两帧点云和对应的机器人状态预测下一帧观测特征，在每一步去噪时结合当前与预测特征，逐步修正动作序列。</li>
             <li><strong>未来预测与动作去噪的联合监督。</strong> 同一条专家演示提供两个训练目标。去噪网络学习去除专家动作中的噪声，预测器则学习逼近下一帧的实际观测特征。</li>
-            <li><strong>复杂操作任务上的收益。</strong> 在 MetaWorld 的 12 项复杂任务上，平均成功率达到 <strong>71%</strong>，比 3D Diffusion Policy 的 48% 高出 23 个百分点。</li>
+            <li><strong>操作任务上的收益。</strong> 在 Adroit 和 MetaWorld 的仿真评测中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，较表现最好的基线 SDM Policy（74.81%）高出 5.75 个百分点。</li>
           </ul>
-          <p class="summary">在 Adroit 和 MetaWorld 的仿真评测中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，SDM Policy 为 74.81%。这些结果支持将一步观测预测作为动作生成的条件。</p>
+          <p class="summary">在 MetaWorld 的 12 项复杂任务上，ForeDiffusion 的平均成功率为 <strong>71%</strong>，比 3D Diffusion Policy 的 48% 高出 23 个百分点。这些结果支持将预测的下一步观测特征作为动作生成的条件。</p>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">正式论文</a><a href="https://arxiv.org/abs/2601.12925">预印本</a><a href="https://github.com/xwz-z/ForeDiffusion">代码</a></div>
         </div>
       </article>
@@ -104,9 +104,9 @@
         <div>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">同一场景可以有多种合理的未来。IntentWAM 先根据指令形成任务意图，再让视频预测与动作生成共同使用这份意图，使两者指向任务要求的场景变化。</p>
+          <p class="summary">机器人为了完成任务，需要让眼前的场景发生什么变化？IntentWAM 从当前多视角观测、机器人状态和任务指令中学习时空表征 ForeIntent。训练时，模型利用未来帧的视觉特征监督这一表征，让视频预测与动作生成共享对预期场景变化的表示。</p>
           <ul class="contributions">
-            <li><strong>去噪前形成共享任务意图。</strong> 每生成一个动作片段，模型先将指令、当前观测和机器人状态编码为 ForeIntent，再以它作为视频预测和动作生成唯一的任务条件。</li>
+            <li><strong>视频与动作共享任务表征。</strong> 在每个动作片段的去噪开始前，模型通过可学习的查询向量提取 ForeIntent。视频预测与动作生成均以 ForeIntent 作为唯一的任务条件。</li>
             <li><strong>锚定未来时空位置的意图表征。</strong> 大部分意图标记按网格分布在各相机视角的未来帧上。训练时，每个网格标记预测对应位置的视觉特征，使任务意图与预期变化发生的时间和位置相联系。</li>
             <li><strong>跨 WAM 骨干的验证。</strong> Fast-WAM 和 OpenWAM-α 在 LIBERO-Plus 与 VLABench 上均有提升。在 LIBERO-Plus 上，两者的成功率分别从 <strong>50.0% 升至 77.9%</strong>、从 <strong>69.2% 升至 74.1%</strong>。</li>
           </ul>
