@@ -90,7 +90,7 @@ if (typeof viewer.showModal === 'function') {
       title.textContent = caption.textContent;
       screen.append(video);
       video.controls = true;
-      video.muted = false;
+      video.muted = true;
       viewer.showModal();
       if (time && video.currentTime !== time) video.currentTime = time;
       video.play().catch(() => { /* Native controls allow a manual retry. */ });
