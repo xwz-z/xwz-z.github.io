@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Weize Xie’s research on embodied AI and robot manipulation, including publications, submitted manuscripts, and research experience.">
   <title>Weize Xie（谢伟泽） | Robot Learning</title>
@@ -9,15 +10,15 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/research-figures.css">
+  <link rel="stylesheet" href="assets/css/robot-nav.css">
 </head>
 <body>
-  <main>
-    <nav class="language-switch" aria-label="Language"><span lang="en" aria-current="page">English</span><a lang="zh-CN" hreflang="zh-CN" href="zh.html">中文</a></nav>
+  <main id="about">
     <div class="reading-bar" hidden>
       <div class="reading-inner">
         <div class="reading-identity">
           <a class="reading-name" href="#about">Weize Xie<span lang="zh-CN">（谢伟泽）</span></a>
-          <span class="reading-role">Master’s student in Artificial Intelligence at Shenzhen University</span>
         </div>
         <div class="reading-email">
           <button type="button" popovertarget="reading-address" aria-label="Show email address"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
@@ -26,24 +27,9 @@
         <button class="reading-menu" aria-label="Contents" title="Contents" aria-expanded="false" aria-controls="section-links" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
       </div>
     </div>
-    <nav class="section-nav" aria-label="On this page">
-      <span class="nav-caption">On this page</span>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">On this page</button>
-      <div class="section-links" id="section-links">
-        <a href="#about">About</a>
-        <a href="#research">Publications</a>
-        <a href="#submitted">Submitted Manuscripts</a>
-        <a href="#challenges">Robotics Challenges</a>
-        <a href="#experience">Experience</a>
-        <a href="#awards">Honors &amp; Awards</a>
-      </div>
-    </nav>
-    <div class="page-content">
-    <header class="intro" id="about">
+    <div class="profile">
       <div class="identity">
         <h1>Weize Xie<span class="name-zh" lang="zh-CN">（谢伟泽）</span></h1>
-        <p class="bio">I am a master’s student in Artificial Intelligence at Shenzhen University and an Embodied AI Algorithm Intern at Velabot AI.</p>
-        <p class="bio">Previously, I took part in a joint research training program at Great Bay University and interned at the Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen) and the Zhuhai Fudan Innovation Institute.</p>
         <address class="contact">
           <span class="email-address">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 18">
@@ -57,61 +43,118 @@
           <a href="https://github.com/xwz-z" aria-label="GitHub · @xwz-z" title="GitHub · @xwz-z">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="#181717">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            GitHub</a>
-          <a href="https://xwz-z.github.io/">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"/>
-              <ellipse cx="12" cy="12" rx="4" ry="9"/>
-              <path d="M3 12h18"/>
-            </svg>
-            Page</a>
+            <span class="github-label">GitHub</span>
+            <span class="github-address">github.com/xwz-z</span>
+          </a>
         </address>
       </div>
+      <nav class="section-nav" aria-label="On this page">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">On this page</button>
+        <div class="section-links" id="section-links">
+          <a href="#about">About</a>
+          <a href="#research">Publications</a>
+          <a href="#submitted">Submitted Manuscripts</a>
+          <a href="#challenges">Robotics Challenges</a>
+          <a href="#experience">Experience</a>
+          <a href="#awards">Honors &amp; Awards</a>
+        </div>
+      </nav>
+      <nav class="language-switch" aria-label="Language"><span lang="en" aria-current="page">English</span><a lang="zh-CN" hreflang="zh-CN" href="zh.html">中文</a></nav>
+    </div>
+    <div class="page-content">
+    <header class="intro">
+      <h2>About</h2>
+      <p class="bio">I am a master’s student in Artificial Intelligence at <strong>Shenzhen University</strong> and an Embodied AI Algorithm Intern at <strong>Velabot AI</strong>.</p>
+      <p class="bio">I previously received joint research training at Great Bay University and interned at the Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen) and the Zhuhai Fudan Innovation Institute.</p>
       <section class="interests" aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Research Interests</h2>
+        <h3 id="interests-heading">Research Interests</h3>
         <p>My research focuses on <strong>Embodied AI and Robot Manipulation</strong>, at the intersection of generative policies, Vision-Language-Action Models (VLAs), and World Action Models (WAMs).</p>
         <p>I am particularly interested in how to represent multimodal observations, task intent, and future physical dynamics to effectively drive closed-loop action—bridging foundation priors with principled representation learning toward generalizable, open-world manipulation.</p>
-        <p>Across these projects, I ask what information in future observations helps a robot generate actions and how to represent that information to guide its next decision.</p>
       </section>
     </header>
     <section aria-labelledby="research">
       <h2 id="research">Publications</h2>
-      <article class="publication">
-        <a class="plate" href="assets/publications/forediffusion/forediffusion.png" aria-label="View the full ForeDiffusion figure">
-          <span class="paper"><span class="crop"><img src="assets/publications/forediffusion/forediffusion.png" alt="Robot manipulation tasks illustrating how a predicted future observation guides action generation." width="1873" height="436"></span></span>
-        </a>
-        <div>
-          <p class="venue">AAAI 2026</p>
-          <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
-          <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
-          <p class="summary">Can a one-step visual forecast guide a robot’s next move? ForeDiffusion conditions action generation on the scene it expects to see next.</p>
-          <ul class="contributions">
-            <li><strong>Foresight-conditioned action denoising.</strong> The policy predicts next-frame features from two consecutive point clouds and robot states. Current and predicted features guide every step of action denoising.</li>
-            <li><strong>Joint supervision of foresight and action.</strong> Expert actions supervise denoising, while the observed next-frame features supervise the visual forecast.</li>
-            <li><strong>Gains on manipulation benchmarks.</strong> Across the Adroit and MetaWorld simulations, ForeDiffusion achieved an average success rate of <strong>80.56%</strong>, 5.75 percentage points above the strongest baseline, SDM Policy (74.81%).</li>
-          </ul>
-          <p class="summary">On 12 challenging MetaWorld tasks, ForeDiffusion achieved <strong>71%</strong> average success, 23 percentage points above 3D Diffusion Policy (48%). These results support conditioning action generation on predicted next-step observation features.</p>
+      <article class="publication study">
+        <div class="paper-media">
+          <a class="plate" href="assets/publications/forediffusion/forediffusion.png" aria-label="View the full ForeDiffusion figure">
+            <span class="paper"><span class="crop"><img src="assets/publications/forediffusion/forediffusion.png" alt="Robot manipulation tasks illustrating how a predicted future observation guides action generation." width="1873" height="436"></span></span>
+          </a>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">Paper</a><a href="https://arxiv.org/abs/2601.12925">Preprint</a><a href="https://github.com/xwz-z/ForeDiffusion">Code</a></div>
         </div>
+        <div class="paper-copy">
+          <p class="venue">AAAI 2026</p>
+          <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
+          <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
+          <p class="summary">ForeDiffusion predicts features of the next observation and injects them into the decoder just before upsampling to guide each step of action denoising.</p>
+          <table class="evidence fd-evidence" aria-label="Simulation success rates, baseline → ForeDiffusion">
+            <thead><tr><th scope="col">Simulation</th><th scope="col">Baseline</th><th scope="col">Success rate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Adroit &amp; MetaWorld</th><td>SDM Policy</td><td>74.81% <span>→</span> <strong>80.56%</strong></td></tr>
+              <tr><th scope="row">MetaWorld · 12 challenging tasks</th><td>3D Diffusion Policy</td><td>48% <span>→</span> <strong>71%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="paper-details">
+          <summary><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="1" width="6" height="5" rx="1"/><rect x="1" y="14" width="6" height="5" rx="1"/><rect x="13" y="14" width="6" height="5" rx="1"/><path d="M10 6v4M4 14v-4h12v4"/></svg>Explore method &amp; ablation</summary>
+          <div class="findings">
+            <fieldset id="forediffusion-architecture" class="architecture">
+              <legend>ForeDiffusion paper figures</legend>
+              <input type="radio" name="fd-figure" id="fd-overview" checked>
+              <label for="fd-overview">Policy architecture</label>
+              <input type="radio" name="fd-figure" id="fd-denoiser">
+              <label for="fd-denoiser">Action denoising</label>
+              <figure>
+                <a class="plate" href="assets/publications/forediffusion/architecture.png" aria-label="Enlarge ForeDiffusion architecture">
+                  <img loading="lazy" src="assets/publications/forediffusion/architecture.png" alt="The observation and state encoders feed the current condition. The Fore Encoder predicts the next view. Both conditions enter the action denoiser." width="2855" height="1531">
+                </a>
+                <figcaption>The <strong>Fore Encoder</strong> predicts the next observation’s features from two consecutive point clouds and robot states. The actual next observation supervises this prediction during training. At inference, the policy uses its own forecast.</figcaption>
+              </figure>
+              <figure>
+                <a class="plate" href="assets/publications/forediffusion/denoising.png" aria-label="Enlarge ForeDiffusion denoising network">
+                  <img loading="lazy" src="assets/publications/forediffusion/denoising.png" alt="Global condition G enters the encoder and middle block. Future condition Ĝ enters the decoder’s residual block before upsampling." width="1040" height="555">
+                </a>
+                <figcaption>Follow the dashed arrows. The current condition <i>G</i> enters the encoder and middle block. The forecast <i>Ĝ</i> enters the decoder just before upsampling. At every step, the network uses both to estimate the noise in the action sequence.</figcaption>
+              </figure>
+            </fieldset>
+          </div>
+        </details>
       </article>
     </section>
     <section class="submissions" aria-labelledby="submitted">
       <h2 id="submitted">Submitted Manuscripts</h2>
-      <article class="publication">
-        <a class="plate" href="assets/publications/intentwam/intentwam-overview.png" aria-label="View the full IntentWAM overview">
-          <span class="paper"><img class="overview" src="assets/publications/intentwam/intentwam-overview.png" width="659" height="628" alt="Given the instruction to put the cream cheese in the bowl, the baseline moves the bowl. IntentWAM picks up the cream cheese."></span>
-        </a>
-        <div>
-          <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
-          <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">What needs to change in the scene for the robot to accomplish its task? IntentWAM learns a spatiotemporal representation, ForeIntent, from current multi-view observations, the robot state, and the task instruction. Supervision from future visual features gives video prediction and action generation a shared representation of the intended change.</p>
-          <ul class="contributions">
-            <li><strong>A shared task representation for video and action.</strong> Before denoising each action chunk, the model uses learnable queries to extract ForeIntent. Both video prediction and action generation use ForeIntent as their sole task condition.</li>
-            <li><strong>Future-anchored intent tokens.</strong> Most intent tokens occupy a grid across future frames in each camera view. During training, each grid token predicts the visual feature at its assigned position, tying the task to where and when its effects should appear.</li>
-            <li><strong>Compatibility across WAM backbones.</strong> Both Fast-WAM and OpenWAM-α improved on LIBERO-Plus and VLABench. On LIBERO-Plus, success rose from <strong>50.0% to 77.9%</strong> and from <strong>69.2% to 74.1%</strong>, respectively.</li>
-          </ul>
-          <p class="summary">The gains on both backbones suggest that a shared representation of the intended future can guide action even when the underlying WAM architecture changes.</p>
+      <article class="publication study">
+        <div class="paper-media">
+          <a class="plate" href="assets/publications/intentwam/intentwam-overview.png" aria-label="View the full IntentWAM overview">
+            <span class="paper"><img class="overview" src="assets/publications/intentwam/intentwam-overview.png" width="659" height="628" alt="Given the instruction to put the cream cheese in the bowl, the baseline moves the bowl. IntentWAM picks up the cream cheese."></span>
+          </a>
         </div>
+        <div class="paper-copy">
+          <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
+          <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
+          <p class="summary">ForeDiffusion uses a forecast to guide action denoising. IntentWAM uses future visual features during training to supervise ForeIntent, a representation of task intent shared by video prediction and action generation.</p>
+          <table class="evidence iw-evidence" aria-label="Success rates before and after adding IntentWAM">
+            <thead><tr><th scope="col">Success rate <span class="metric-unit">(%)</span><small>Baseline → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-model="fast">Fast-WAM</th><td>50.0<i>%</i> <span>→</span> <strong>77.9<i>%</i></strong></td><td>35.0<i>%</i> <span>→</span> <strong>46.5<i>%</i></strong></td></tr>
+              <tr><th scope="row" data-model="open">OpenWAM-α</th><td>69.2<i>%</i> <span>→</span> <strong>74.1<i>%</i></strong></td><td>58.9<i>%</i> <span>→</span> <strong>65.2<i>%</i></strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="paper-details">
+          <summary><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="1" width="6" height="5" rx="1"/><rect x="1" y="14" width="6" height="5" rx="1"/><rect x="13" y="14" width="6" height="5" rx="1"/><path d="M10 6v4M4 14v-4h12v4"/></svg>Explore method &amp; attention masks</summary>
+          <div class="findings" id="intentwam-architecture">
+            <figure class="iw-original">
+              <a class="plate" href="assets/publications/intentwam/intentwam-method.png">
+                <img loading="lazy" src="assets/publications/intentwam/intentwam-method.png" width="2063" height="763" alt="ForeIntent construction, future feature supervision and shared conditioning for video and action generation">
+              </a>
+            </figure>
+            <dl class="contributions">
+              <div><dt>Task intent</dt><dd>Before each action chunk, learned queries combine current camera views, robot state and the instruction into a spatiotemporal representation called ForeIntent.</dd></div>
+              <div><dt>Future supervision</dt><dd>Most ForeIntent tokens map to a specific view, time and spatial location. During training each predicts the visual feature at that position in a future frame.</dd></div>
+              <div><dt>Shared conditioning</dt><dd>Both video prediction and action generation use ForeIntent as their sole task condition.</dd></div>
+            </dl>
+          </div>
+        </details>
       </article>
     </section>
     <section aria-labelledby="challenges">
@@ -124,9 +167,9 @@
           </figure>
         </div>
         <div>
-        <p class="venue">IROS 2025 Workshop</p>
-        <div class="entry-head"><h3>Challenge of Multimodal Robot Learning in InternUtopia and Real World</h3><p class="date">Oct 2025</p></div>
-        <p class="summary">The team fine-tuned GR00T to generate robot arm actions from tabletop observations and natural-language instructions. The policy earned the team <strong>fourth place overall in the Vision-Language Manipulation track</strong>, with online simulation weighted at 40% and on-site robot trials at 60%.</p>
+        <div class="entry-head"><p class="venue">IROS 2025 Workshop</p><p class="date">Oct 2025</p></div>
+        <h3>Challenge of Multimodal Robot Learning in InternUtopia and Real World</h3>
+        <p class="summary">The team fine-tuned GR00T for language-guided tabletop manipulation and placed <strong>fourth overall</strong> in the Vision-Language Manipulation track. Online simulation accounted for 40% of the score and on-site robot trials for 60%.</p>
         <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">Challenge website</a></div>
         </div>
       </article>
@@ -138,11 +181,11 @@
         <p class="role">Embodied AI Algorithm Intern</p>
         <ul>
           <li><strong>Model training.</strong> Trained and evaluated π0.5, GR00T, and OpenWAM on real-robot data for bimanual and mobile manipulation.</li>
-          <li><strong>Real-time control.</strong> Integrated Real-Time Chunking (RTC) into π0.5 so the robot could execute one action chunk while the policy predicted the next.</li>
+          <li><strong>Real-time control.</strong> Integrated Real-Time Chunking (RTC) into π0.5 and evaluated continuity between action chunks on physical robots.</li>
           <li><strong>Human-in-the-loop RL.</strong> Reproduced HIL-SERL and RLT and built a training loop that uses human interventions and online robot interactions to update the policy.</li>
-          <li><strong>Manuscripts.</strong> This internship has led to two manuscripts. One has been submitted, and the other is being prepared for submission.</li>
+          <li><strong>Manuscripts.</strong> The internship led to <a href="#submitted">IntentWAM</a> (submitted) and a second manuscript in preparation.</li>
         </ul>
-        <div class="demo-gallery">
+        <div class="demo-gallery" id="demos">
           <figure class="demo">
             <figcaption id="packaging-title"><strong>Long-Horizon Dynamic Tasks</strong><span>30 s</span></figcaption>
             <div class="demo-preview">
@@ -188,7 +231,7 @@
         <div class="entry-head"><h3>Zhuhai Fudan Innovation Institute</h3><p class="date">Jun 2023 – Aug 2023</p></div>
         <p class="role">Assistant Algorithm Engineer</p>
         <ul>
-          <li><strong>Object detection.</strong> Used Python and OpenCV for image preprocessing and augmentation. Trained and evaluated object detectors in PyTorch and Darknet.</li>
+          <li><strong>Object detection.</strong> Preprocessed and augmented images with Python and OpenCV, then trained and evaluated detectors in PyTorch and Darknet.</li>
           <li><strong>Video behavior recognition.</strong> Investigated how Gaussian mixture models and convolutions could be combined to detect and classify behavior in video.</li>
         </ul>
       </article>
@@ -198,6 +241,7 @@
       <ul class="awards">
         <li><strong>Shenzhen University Academic Scholarship</strong><span>2025 and 2026</span></li>
         <li><strong>Great Bay University Academic Scholarship</strong><span>2025 and 2026</span></li>
+        <li><strong>LingBot-VLA 2.0 Creative Project Award</strong> <small>Robbyant</small> <span>Q3 2026</span></li>
       </ul>
     </section>
     </div>
@@ -209,7 +253,17 @@
     </div>
     <div class="viewer-screen"></div>
   </dialog>
+  <dialog class="figure-viewer" aria-labelledby="figure-title">
+    <div class="viewer-bar">
+      <strong id="figure-title"></strong>
+      <button type="button" class="viewer-close" autofocus>Close</button>
+    </div>
+  </dialog>
   <script src="assets/js/section-nav.js" defer></script>
+  <script src="assets/js/robot-nav.js" defer></script>
   <script src="assets/js/demo-viewer.js" defer></script>
+  <script src="assets/js/research-figures.js" defer></script>
+  <script src="assets/publications/forediffusion/explorer.js" defer></script>
+  <script src="assets/publications/intentwam/explorer.js" defer></script>
 </body>
 </html>

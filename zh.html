@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="谢伟泽的学术主页，介绍机器人操作中的动作生成研究、学术论文和实习经历。">
   <title>Weize Xie（谢伟泽） ｜机器人学习</title>
@@ -9,15 +10,15 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/research-figures.css">
+  <link rel="stylesheet" href="assets/css/robot-nav.css">
 </head>
 <body>
-  <main>
-    <nav class="language-switch" aria-label="语言"><a lang="en" hreflang="en" href="index.html">English</a><span lang="zh-CN" aria-current="page">中文</span></nav>
+  <main id="about">
     <div class="reading-bar" hidden>
       <div class="reading-inner">
         <div class="reading-identity">
           <a class="reading-name" href="#about">Weize Xie<span lang="zh-CN">（谢伟泽）</span></a>
-          <span class="reading-role">深圳大学人工智能硕士在读</span>
         </div>
         <div class="reading-email">
           <button type="button" popovertarget="reading-address" aria-label="显示邮箱地址"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
@@ -26,24 +27,9 @@
         <button class="reading-menu" aria-label="目录" title="目录" aria-expanded="false" aria-controls="section-links" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
       </div>
     </div>
-    <nav class="section-nav" aria-label="页内目录">
-      <span class="nav-caption">页内目录</span>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">页内目录</button>
-      <div class="section-links" id="section-links">
-        <a href="#about">个人简介</a>
-        <a href="#research">已发表论文</a>
-        <a href="#submitted">在投论文</a>
-        <a href="#challenges">机器人竞赛</a>
-        <a href="#experience">实习经历</a>
-        <a href="#awards">荣誉与奖项</a>
-      </div>
-    </nav>
-    <div class="page-content">
-    <header class="intro" id="about">
+    <div class="profile">
       <div class="identity">
         <h1>Weize Xie<span class="name-zh" lang="zh-CN">（谢伟泽）</span></h1>
-        <p class="bio">我在深圳大学攻读人工智能硕士学位，目前在远行光年（Velabot AI）担任具身智能算法实习生。</p>
-        <p class="bio">此前，我曾在大湾区大学接受联合科研培养，并在广东省人工智能与数字经济实验室（深圳）和珠海复旦创新研究院实习。</p>
         <address class="contact">
           <span class="email-address">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 18">
@@ -57,61 +43,118 @@
           <a href="https://github.com/xwz-z" aria-label="GitHub · @xwz-z" title="GitHub · @xwz-z">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="#181717">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            GitHub</a>
-          <a href="https://xwz-z.github.io/zh.html">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="9"/>
-              <ellipse cx="12" cy="12" rx="4" ry="9"/>
-              <path d="M3 12h18"/>
-            </svg>
-            Page</a>
+            <span class="github-label">GitHub</span>
+            <span class="github-address">github.com/xwz-z</span>
+          </a>
         </address>
       </div>
+      <nav class="section-nav" aria-label="页内目录">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">页内目录</button>
+        <div class="section-links" id="section-links">
+          <a href="#about">个人简介</a>
+          <a href="#research">已发表论文</a>
+          <a href="#submitted">在投论文</a>
+          <a href="#challenges">机器人竞赛</a>
+          <a href="#experience">实习经历</a>
+          <a href="#awards">荣誉与奖项</a>
+        </div>
+      </nav>
+      <nav class="language-switch" aria-label="语言"><a lang="en" hreflang="en" href="index.html">English</a><span lang="zh-CN" aria-current="page">中文</span></nav>
+    </div>
+    <div class="page-content">
+    <header class="intro">
+      <h2>个人简介</h2>
+      <p class="bio">我在<strong>深圳大学</strong>攻读人工智能硕士学位，<span class="compound">目前在<strong>远行光年（Velabot AI）</strong></span>担任<span class="compound">具身智能算法实习生。</span></p>
+      <p class="bio">此前，我在大湾区大学参加联合培养，并在广东省人工智能与数字经济实验室（深圳）和珠海复旦创新研究院实习。</p>
       <section class="interests" aria-labelledby="interests-heading" lang="zh-CN">
-        <h2 id="interests-heading">研究方向</h2>
-        <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，关注生成式策略、视觉–语言–动作模型（VLA）与世界动作模型（WAM）的交叉问题。</p>
+        <h3 id="interests-heading">研究方向</h3>
+        <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，关注生成式策略、<span class="compound">视觉–语言–动作模型（VLA）</span>与<span class="compound">世界动作模型（WAM）</span>的交叉问题。</p>
         <p>我尤其关心，如何表征多模态观测、任务意图以及物理环境接下来的变化，让机器人根据持续获得的反馈调整动作。我希望将基础模型的先验知识与表征学习相结合，使机器人在开放环境中也能将习得的操作能力迁移到新场景。</p>
-        <p>贯穿这些工作的一个问题是：未来观测中的哪些信息有助于机器人生成动作，又该如何表示这些信息来指导当前决策？</p>
       </section>
     </header>
     <section aria-labelledby="research">
       <h2 id="research">已发表论文</h2>
-      <article class="publication">
-        <a class="plate" href="assets/publications/forediffusion/forediffusion.png" aria-label="查看 ForeDiffusion 完整研究图">
-          <span class="paper"><span class="crop"><img src="assets/publications/forediffusion/forediffusion.png" alt="机械臂与仿真操作任务示意图，展示如何用预测的未来观测指导动作生成。" width="1873" height="436"></span></span>
-        </a>
-        <div>
-          <p class="venue">AAAI 2026</p>
-          <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
-          <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 共同第一作者）</span></p>
-          <p class="summary">扩散策略根据最近的观测生成动作。ForeDiffusion 进一步考察，如果策略能预判场景下一步的变化，这份预判能否帮助它选好当前动作？</p>
-          <ul class="contributions">
-            <li><strong>未来观测引导的动作去噪。</strong> 策略根据连续两帧点云和对应的机器人状态预测下一帧观测特征，在每一步去噪时结合当前与预测特征，逐步修正动作序列。</li>
-            <li><strong>未来预测与动作去噪的联合监督。</strong> 同一条专家演示提供两个训练目标。去噪网络学习去除专家动作中的噪声，预测器则学习逼近下一帧的实际观测特征。</li>
-            <li><strong>操作任务上的收益。</strong> 在 Adroit 和 MetaWorld 的仿真评测中，ForeDiffusion 的平均成功率为 <strong>80.56%</strong>，较表现最好的基线 SDM Policy（74.81%）高出 5.75 个百分点。</li>
-          </ul>
-          <p class="summary">在 MetaWorld 的 12 项复杂任务上，ForeDiffusion 的平均成功率为 <strong>71%</strong>，比 3D Diffusion Policy 的 48% 高出 23 个百分点。这些结果支持将预测的下一步观测特征作为动作生成的条件。</p>
+      <article class="publication study">
+        <div class="paper-media">
+          <a class="plate" href="assets/publications/forediffusion/forediffusion.png" aria-label="查看 ForeDiffusion 完整研究图">
+            <span class="paper"><span class="crop"><img src="assets/publications/forediffusion/forediffusion.png" alt="机械臂与仿真操作任务示意图，展示如何用预测的未来观测指导动作生成。" width="1873" height="436"></span></span>
+          </a>
           <div class="links"><a href="https://doi.org/10.1609/aaai.v40i22.38934">正式论文</a><a href="https://arxiv.org/abs/2601.12925">预印本</a><a href="https://github.com/xwz-z/ForeDiffusion">代码</a></div>
         </div>
+        <div class="paper-copy">
+          <p class="venue">AAAI 2026</p>
+          <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
+          <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 共同第一作者）</span></p>
+          <p class="summary">ForeDiffusion 预测下一帧的观测特征，在解码器上采样前注入这些特征，引导动作序列逐步去噪。</p>
+          <table class="evidence fd-evidence" aria-label="仿真任务平均成功率，基线 → ForeDiffusion">
+            <thead><tr><th scope="col">仿真评测</th><th scope="col">基线</th><th scope="col">平均成功率</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Adroit &amp; MetaWorld</th><td>SDM Policy</td><td>74.81% <span>→</span> <strong>80.56%</strong></td></tr>
+              <tr><th scope="row">MetaWorld · 12 项复杂任务</th><td>3D Diffusion Policy</td><td>48% <span>→</span> <strong>71%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="paper-details">
+          <summary><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="1" width="6" height="5" rx="1"/><rect x="1" y="14" width="6" height="5" rx="1"/><rect x="13" y="14" width="6" height="5" rx="1"/><path d="M10 6v4M4 14v-4h12v4"/></svg>交互架构与消融实验</summary>
+          <div class="findings">
+            <fieldset id="forediffusion-architecture" class="architecture">
+              <legend>ForeDiffusion 论文插图</legend>
+              <input type="radio" name="fd-figure" id="fd-overview" checked>
+              <label for="fd-overview">整体架构</label>
+              <input type="radio" name="fd-figure" id="fd-denoiser">
+              <label for="fd-denoiser">动作去噪</label>
+              <figure>
+                <a class="plate" href="assets/publications/forediffusion/architecture.png" aria-label="放大 ForeDiffusion 整体架构">
+                  <img loading="lazy" src="assets/publications/forediffusion/architecture.png" alt="观测与状态编码器提供当前条件，Fore Encoder 预测下一帧特征，两路条件共同输入动作去噪网络。" width="2855" height="1531">
+                </a>
+                <figcaption><strong>Fore Encoder</strong> 根据相邻两帧点云和机器人状态的编码，预测下一帧的观测特征。训练时，真实下一帧的特征提供监督。推理时，策略只使用已有观测和自身的预测。</figcaption>
+              </figure>
+              <figure>
+                <a class="plate" href="assets/publications/forediffusion/denoising.png" aria-label="放大 ForeDiffusion 去噪网络">
+                  <img loading="lazy" src="assets/publications/forediffusion/denoising.png" alt="当前条件 G 接入编码器和中间模块，预测条件 Ĝ 接入上采样前的解码器残差块。" width="1040" height="555">
+                </a>
+                <figcaption>沿虚线看两路条件的注入位置。当前条件 <i>G</i> 进入编码器和中间模块，预测条件 <i>Ĝ</i> 在上采样前进入解码器的残差块。每一步去噪时，网络结合两者估计动作序列中的噪声，再据此更新动作。</figcaption>
+              </figure>
+            </fieldset>
+          </div>
+        </details>
       </article>
     </section>
     <section class="submissions" aria-labelledby="submitted">
       <h2 id="submitted">在投论文</h2>
-      <article class="publication">
-        <a class="plate" href="assets/publications/intentwam/intentwam-overview.png" aria-label="查看 IntentWAM 完整概览图">
-          <span class="paper"><img class="overview" src="assets/publications/intentwam/intentwam-overview.png" width="659" height="628" alt="指令要求把奶油奶酪放进碗里。基线策略移动了碗，IntentWAM 则拿起奶油奶酪完成任务。"></span>
-        </a>
-        <div>
-          <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> Future-Anchored Task Intent for World Action Models</h3>
-          <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">机器人为了完成任务，需要让眼前的场景发生什么变化？IntentWAM 从当前多视角观测、机器人状态和任务指令中学习时空表征 ForeIntent。训练时，模型利用未来帧的视觉特征监督这一表征，让视频预测与动作生成共享对预期场景变化的表示。</p>
-          <ul class="contributions">
-            <li><strong>视频与动作共享任务表征。</strong> 在每个动作片段的去噪开始前，模型通过可学习的查询向量提取 ForeIntent。视频预测与动作生成均以 ForeIntent 作为唯一的任务条件。</li>
-            <li><strong>锚定未来时空位置的意图表征。</strong> 大部分意图标记按网格分布在各相机视角的未来帧上。训练时，每个网格标记预测对应位置的视觉特征，使任务意图与预期变化发生的时间和位置相联系。</li>
-            <li><strong>跨 WAM 骨干的验证。</strong> Fast-WAM 和 OpenWAM-α 在 LIBERO-Plus 与 VLABench 上均有提升。在 LIBERO-Plus 上，两者的成功率分别从 <strong>50.0% 升至 77.9%</strong>、从 <strong>69.2% 升至 74.1%</strong>。</li>
-          </ul>
-          <p class="summary">两种骨干上的结果表明，即使底层 WAM 架构不同，对预期未来的共享表征仍能为动作生成提供有效的任务条件。</p>
+      <article class="publication study">
+        <div class="paper-media">
+          <a class="plate" href="assets/publications/intentwam/intentwam-overview.png" aria-label="查看 IntentWAM 完整概览图">
+            <span class="paper"><img class="overview" src="assets/publications/intentwam/intentwam-overview.png" width="659" height="628" alt="指令要求把奶油奶酪放进碗里。基线策略移动了碗，IntentWAM 则拿起奶油奶酪完成任务。"></span>
+          </a>
         </div>
+        <div class="paper-copy">
+          <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
+          <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
+          <p class="summary">在 ForeDiffusion 中，预测的未来特征直接引导动作去噪。在 IntentWAM 中，未来帧的视觉特征在训练时监督任务意图表征 ForeIntent，视频预测和动作生成共享这一表征。</p>
+          <table class="evidence iw-evidence" aria-label="基线与加入 IntentWAM 后的成功率">
+            <thead><tr><th scope="col">成功率 <span class="metric-unit">(%)</span><small>基线 → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-model="fast">Fast-WAM</th><td>50.0<i>%</i> <span>→</span> <strong>77.9<i>%</i></strong></td><td>35.0<i>%</i> <span>→</span> <strong>46.5<i>%</i></strong></td></tr>
+              <tr><th scope="row" data-model="open">OpenWAM-α</th><td>69.2<i>%</i> <span>→</span> <strong>74.1<i>%</i></strong></td><td>58.9<i>%</i> <span>→</span> <strong>65.2<i>%</i></strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="paper-details">
+          <summary><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="1" width="6" height="5" rx="1"/><rect x="1" y="14" width="6" height="5" rx="1"/><rect x="13" y="14" width="6" height="5" rx="1"/><path d="M10 6v4M4 14v-4h12v4"/></svg>交互架构与注意力掩码</summary>
+          <div class="findings" id="intentwam-architecture">
+            <figure class="iw-original">
+              <a class="plate" href="assets/publications/intentwam/intentwam-method.png">
+                <img loading="lazy" src="assets/publications/intentwam/intentwam-method.png" width="2063" height="763" alt="ForeIntent 的多模态构建、未来特征监督与视频和动作分支的共享条件">
+              </a>
+            </figure>
+            <dl class="contributions">
+              <div><dt>意图提取</dt><dd>在每个动作片段去噪前，可学习的查询向量结合当前多视角观测、机器人状态和指令，提取时空表征 ForeIntent。</dd></div>
+              <div><dt>未来监督</dt><dd>大部分 ForeIntent 标记各自对应一个相机视角、未来时刻和空间位置。训练时，每个标记预测该位置的视觉特征。</dd></div>
+              <div><dt>共享条件</dt><dd>视频预测与动作生成均以 ForeIntent 作为唯一的任务条件。</dd></div>
+            </dl>
+          </div>
+        </details>
       </article>
     </section>
     <section aria-labelledby="challenges">
@@ -124,8 +167,8 @@
           </figure>
         </div>
         <div>
-        <p class="venue">IROS 2025 Workshop</p>
-        <div class="entry-head"><h3>面向开放环境的多模态机器人操作学习研究</h3><p class="date">2025 年 10 月</p></div>
+        <div class="entry-head"><p class="venue">IROS 2025 Workshop</p><p class="date">2025 年 10 月</p></div>
+        <h3>面向开放环境的多模态机器人操作学习研究</h3>
         <p class="summary">团队微调 GR00T 策略，使机械臂能根据桌面视觉观测和自然语言指令执行操作。在视觉语言操作赛道，团队获<strong>综合第四名</strong>。线上仿真与现场真机评测分别占总分的 40% 和 60%。</p>
         <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">赛事官网</a></div>
         </div>
@@ -138,11 +181,11 @@
         <p class="role">具身智能算法实习生</p>
         <ul>
           <li><strong>模型训练：</strong>基于真机数据训练 π0.5、GR00T 和 OpenWAM，并在双臂与移动操作任务中评估策略。</li>
-          <li><strong>实时控制：</strong>在 π0.5 中集成实时动作分块（RTC），使策略推理与动作执行异步进行。</li>
+          <li><strong>实时控制：</strong>在 π0.5 中集成实时动作分块（RTC），并在真机上评估相邻动作片段的衔接。</li>
           <li><strong>人在环强化学习：</strong>复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互更新策略的训练流程。</li>
-          <li><strong>论文成果：</strong>基于这段实习的研究工作撰写了两篇论文，一篇已投稿，另一篇正在准备投稿。</li>
+          <li><strong>论文成果：</strong><a href="#submitted">IntentWAM</a> 已投稿，另一篇论文正在准备投稿。</li>
         </ul>
-        <div class="demo-gallery">
+        <div class="demo-gallery" id="demos">
           <figure class="demo">
             <figcaption id="packaging-title"><strong>长程动态任务</strong><span>30 秒</span></figcaption>
             <div class="demo-preview">
@@ -179,7 +222,7 @@
         <div class="entry-head"><h3>广东省人工智能与数字经济实验室（深圳）</h3><p class="date">2024 年 9 月至 2025 年 7 月</p></div>
         <p class="role">算法研究实习生</p>
         <ul>
-          <li><strong>模型研发：</strong>在三维感知与规划任务中评估 OpenVLA、3D Diffusion Policy、FlowPolicy 和 π0 等策略。</li>
+          <li><strong>策略评估：</strong>在三维感知与规划任务中评估 OpenVLA、3D Diffusion Policy、FlowPolicy 和 π0 等策略。</li>
           <li><strong>真机实验：</strong>设计物流机械臂与移动平台实验，在抓取、分拣和搬运任务中评估策略的稳定性与泛化能力。</li>
           <li><strong>研究成果：</strong>主导 <a href="#research">ForeDiffusion</a> 项目，负责研究问题的提出、策略设计、模型实现与实验评估。论文发表于 AAAI 2026。</li>
         </ul>
@@ -198,6 +241,7 @@
       <ul class="awards">
         <li><strong>深圳大学学业奖学金</strong><span>2025 年、2026 年</span></li>
         <li><strong>大湾区大学学业奖学金</strong><span>2025 年、2026 年</span></li>
+        <li><strong>LingBot-VLA 2.0 创意项目奖</strong> <small>蚂蚁灵波科技</small> <span>2026 年第三季度</span></li>
       </ul>
     </section>
     </div>
@@ -209,7 +253,17 @@
     </div>
     <div class="viewer-screen"></div>
   </dialog>
+  <dialog class="figure-viewer" aria-labelledby="figure-title">
+    <div class="viewer-bar">
+      <strong id="figure-title"></strong>
+      <button type="button" class="viewer-close" autofocus>关闭</button>
+    </div>
+  </dialog>
   <script src="assets/js/section-nav.js" defer></script>
+  <script src="assets/js/robot-nav.js" defer></script>
   <script src="assets/js/demo-viewer.js" defer></script>
+  <script src="assets/js/research-figures.js" defer></script>
+  <script src="assets/publications/forediffusion/explorer.js" defer></script>
+  <script src="assets/publications/intentwam/explorer.js" defer></script>
 </body>
 </html>

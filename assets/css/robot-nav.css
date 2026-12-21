@@ -1,0 +1,88 @@
+/* The guide is a progressive enhancement to the same six anchor links. */
+.nav-robot, .nav-track, .nav-cube, .nav-bot-icon, .bot-hint { display: none; }
+@media screen and (min-width: 64rem) {
+  .profile .section-nav.robo { margin-block: 1.7rem 1.9rem; }
+  .profile .section-nav.robo::before { margin-bottom: .95rem; }
+  .robo .section-links {
+    --rail: 1.125rem;
+    position: relative;
+    isolation: isolate;
+    padding-block: .2rem;
+  }
+  .robo .section-links a[href^="#"] {
+    width: fit-content;
+    min-height: clamp(2.6rem, 5.45vh, 3rem);
+    padding: .46rem 0 .46rem 2.8rem;
+    font-size: .89rem;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .robo .section-links a[aria-current]::before { display: none; }
+  .nav-track {
+    display: block; position: absolute; left: var(--rail); width: 1px;
+    background: repeating-linear-gradient(to bottom, #d7d1c7 0 3px, transparent 3px 7px);
+    pointer-events: none;
+  }
+  .nav-track::before {
+    display: block; content: ""; height: var(--travel); width: 100%;
+    background: linear-gradient(to bottom, #c58b75, #ab4334);
+  }
+  .nav-cube {
+    display: block; position: absolute; top: 50%; left: var(--rail);
+    width: .86rem; height: 1.25rem; transform: translate(-50%,-50%);
+    background: var(--paper); color: #bdb4a7; pointer-events: none;
+  }
+  .nav-cube svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  @media (prefers-color-scheme: dark) {
+    .nav-track { background: repeating-linear-gradient(to bottom, #655f58 0 3px, transparent 3px 7px); }
+    .nav-track::before { background: linear-gradient(to bottom, #965f54, var(--accent)); }
+    .nav-cube { color: #91887e; }
+  }
+  .robo a:is(:hover,:focus-visible,.target) .nav-cube, .robo a.target { color: var(--accent); }
+  .robo a.carrying .nav-cube { visibility: hidden; }
+  .nav-robot {
+    display: grid; place-items: center; width: 2.8rem; height: 2.8rem;
+    position: absolute; top: 0; left: var(--rail); z-index: 2; margin-left: -1.4rem;
+    cursor: grab; background: transparent; border: none; padding: 0;
+    border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none;
+    will-change: transform;
+  }
+  .nav-robot.grabbed { cursor: grabbing; }
+  .nav-robot svg { display: block; overflow: visible; width: 100%; pointer-events: none; }
+  .nav-robot:focus-visible { outline-offset: 0; }
+  .robo .bot-hint {
+    display: block; position: absolute; bottom: -1.33rem; left: 0;
+    color: var(--muted); font-size: .73rem; pointer-events: none; opacity: 0;
+  }
+  .nav-robot:is(:hover,:focus-visible):not(.grabbed) ~ .bot-hint { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .robo .bot-hint { transition: opacity .16s; }
+    .nav-robot:is(:hover,:focus-visible) ~ .bot-hint { transition-delay: .32s; }
+    .nav-cube svg { transition: transform .22s ease; }
+    .nav-cube { transition: color .2s; }
+    .robo a:is(:hover,:focus-visible,.target) .nav-cube svg { transform: translateY(-2px) scale(1.18); }
+  }
+  @media (min-height: 800px) {
+    .profile .section-nav.robo::before { margin-bottom: 1.25rem; }
+  }
+}
+@media screen and (max-width: 63.999rem) {
+  .nav-bot-icon { display: block; width: 1.94rem; height: 1.94rem; overflow: visible; }
+  .robo .nav-toggle { gap: .45rem; }
+  .reading-menu:has(.nav-bot-icon) > svg:first-child { display: none; }
+  .reading-menu:has(.nav-bot-icon) { width: 3.1rem; display: flex; align-items: center; justify-content: center; gap: .15rem; }
+  .reading-menu:has(.nav-bot-icon)::after {
+    content: ""; width: .29rem; height: .29rem; border: solid currentColor;
+    border-width: 0 1px 1px 0; transform: rotate(45deg);
+  }
+  .reading-menu[aria-expanded=true]::after { transform: rotate(225deg); }
+  [aria-expanded=true] .nav-bot-icon .bot-eyes { transform: translateY(3px); }
+  @media (prefers-reduced-motion: no-preference) {
+    [aria-expanded=true] .nav-bot-icon { animation: bot-nod .38s ease; }
+    @keyframes bot-nod { 40% { transform: translateY(-2px) rotate(-11deg); } }
+  }
+}
+
+.nav-robot.has-model > svg { display: none; }
+.nav-robot.has-model { grid-template: 100% / 100%; }
+.nav-robot .bot-webgl { width: 109%; height: 109%; display: block; pointer-events: none; }

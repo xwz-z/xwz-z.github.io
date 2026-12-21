@@ -1,5 +1,6 @@
 (() => {
   let nav, toggle, sections, bar, identity, menu, address;
+  let language, mobileLanguage, lastActive;
   const compact = matchMedia('(max-width: 63.999rem)');
   function closeMenu() {
     nav.removeAttribute('data-floating');
@@ -13,11 +14,17 @@
     const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const active = atEnd ? sections[sections.length - 1] : current || sections[0];
     if (bar) {
-      bar.hidden = identity.getBoundingClientRect().bottom > 0;
-      if (bar.hidden || !compact.matches) closeMenu();
+      bar.hidden = !compact.matches || identity.getBoundingClientRect().bottom > 0;
+      if (bar.hidden) closeMenu();
       if (bar.hidden && address.hasAttribute('popover')) address.hidePopover?.();
       address.toggleAttribute('popover', compact.matches);
     }
+    if (lastActive === active) return;
+    lastActive = active;
+    // Both translations use the same anchors. Keep the plain URL for the introduction.
+    const hash = active === sections[0] ? '' : active.link.hash;
+    if (language) language.hash = hash;
+    if (mobileLanguage) mobileLanguage.hash = hash;
     for (const section of sections) {
       if (section === active) section.link.setAttribute('aria-current', 'location');
       else section.link.removeAttribute('aria-current');
@@ -30,9 +37,19 @@
     menu = bar?.querySelector('.reading-menu');
     address = bar?.querySelector('#reading-address');
     toggle = nav.querySelector('.nav-toggle');
-    sections = [...nav.querySelectorAll('.section-links a')].map(link => ({
+    // The offline profile reuses both language trees, including the mobile menu.
+    nav.querySelector('.menu-language')?.remove();
+    closeMenu();
+    sections = [...nav.querySelectorAll('.section-links a[href^="#"]')].map(link => ({
       link, heading: document.getElementById(link.hash.slice(1))
     }));
+    language = document.querySelector('.language-switch a');
+    lastActive = undefined;
+    if (bar && language) {
+      mobileLanguage = language.cloneNode(true);
+      mobileLanguage.className = 'menu-language';
+      nav.querySelector('.section-links').append(mobileLanguage);
+    }
     toggle.setAttribute('aria-expanded', 'false');
     nav.dataset.interactive = '';
     highlight();
@@ -51,9 +68,13 @@
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.hasAttribute('data-floating')) {
+    if (event.key !== 'Escape') return;
+    if (nav.hasAttribute('data-floating')) {
       closeMenu();
       menu.focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
     }
   });
   function schedule() {
