@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/research-figures.css">
-  <link rel="stylesheet" href="assets/css/robot-nav.css">
+  <link rel="stylesheet" href="assets/css/print.css">
 </head>
 <body>
   <main id="about">
@@ -29,6 +29,7 @@
     </div>
     <div class="profile">
       <div class="identity">
+        <img class="portrait" src="assets/profile/weize-xie.jpg" width="720" height="480" alt="Weize Xie at the AAAI conference">
         <h1>Weize Xie<span class="name-zh" lang="zh-CN">（谢伟泽）</span></h1>
         <address class="contact">
           <span class="email-address">
@@ -46,16 +47,24 @@
             <span class="github-label">GitHub</span>
             <span class="github-address">github.com/xwz-z</span>
           </a>
+          <a class="export-profile" href="assets/downloads/Weize-Xie-EN.pdf" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.25H5.75A1.75 1.75 0 0 0 4 4v16c0 .97.78 1.75 1.75 1.75h12.5c.97 0 1.75-.78 1.75-1.75V8.75Z"/><path d="M13.25 2.5v5A1.5 1.5 0 0 0 14.75 9h5M12 11.5v6m-2.75-2.6L12 17.65l2.75-2.75"/></svg>
+            Download PDF
+          </a>
         </address>
       </div>
-      <nav class="section-nav" aria-label="On this page">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">On this page</button>
+      <nav class="section-nav contents" aria-label="On this page">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h9"/></svg>
+          On this page
+        </button>
         <div class="section-links" id="section-links">
           <a href="#about">About</a>
           <a href="#research">Publications</a>
           <a href="#submitted">Submitted Manuscripts</a>
           <a href="#challenges">Robotics Challenges</a>
           <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
           <a href="#awards">Honors &amp; Awards</a>
         </div>
       </nav>
@@ -68,8 +77,8 @@
       <p class="bio">I previously received joint research training at Great Bay University and interned at the Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen) and the Zhuhai Fudan Innovation Institute.</p>
       <section class="interests" aria-labelledby="interests-heading">
         <h3 id="interests-heading">Research Interests</h3>
-        <p>My research focuses on <strong>Embodied AI and Robot Manipulation</strong>, at the intersection of generative policies, Vision-Language-Action Models (VLAs), and World Action Models (WAMs).</p>
-        <p>I am particularly interested in how to represent multimodal observations, task intent, and future physical dynamics to effectively drive closed-loop action—bridging foundation priors with principled representation learning toward generalizable, open-world manipulation.</p>
+        <p>My research focuses on <strong>embodied AI and robot manipulation</strong>, with the long-term goal of enabling robots to translate their understanding of the physical world into effective, generalizable actions.</p>
+        <p>I am particularly interested in <strong>multimodal representation learning for robotic action</strong>, focusing on what to represent from each modality and how to condition action generation on the learned representations.</p>
       </section>
     </header>
     <section aria-labelledby="research">
@@ -85,7 +94,7 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
-          <p class="summary">ForeDiffusion predicts features of the next observation and injects them into the decoder just before upsampling to guide each step of action denoising.</p>
+          <p class="summary">Diffusion policies typically rely on recent observations without explicitly modeling how the scene will change. ForeDiffusion predicts the next observation in latent space and uses both current and predicted features to guide each step of action denoising. Training combines the denoising loss with a consistency loss that aligns the prediction with features of the actual next observation.</p>
           <table class="evidence fd-evidence" aria-label="Simulation success rates, baseline → ForeDiffusion">
             <thead><tr><th scope="col">Simulation</th><th scope="col">Baseline</th><th scope="col">Success rate</th></tr></thead>
             <tbody>
@@ -118,6 +127,10 @@
             </fieldset>
           </div>
         </details>
+        <div class="paper-insight">
+          <h4>Research insight</h4>
+          <p>The original idea was to look one step ahead to guide action denoising. In hindsight, predicting what happens next lets a robot learn more from each demonstration. As it learns how to act, it also learns how the world responds. Perhaps that’s how a robot begins to develop an intuition for physics.</p>
+        </div>
       </article>
     </section>
     <section class="submissions" aria-labelledby="submitted">
@@ -129,9 +142,10 @@
           </a>
         </div>
         <div class="paper-copy">
+          <p class="venue">Under review</p>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">ForeDiffusion uses a forecast to guide action denoising. IntentWAM uses future visual features during training to supervise ForeIntent, a representation of task intent shared by video prediction and action generation.</p>
+          <p class="summary">On unfamiliar tasks, world action models can fall back on familiar routines and miss the intended goal. Before denoising, IntentWAM builds a shared representation of task intent, ForeIntent, from the instruction, current observations, and robot state. ForeIntent alone specifies the task for both video prediction and action generation. During training, its grid tokens predict latent features at corresponding positions in future frames across camera views.</p>
           <table class="evidence iw-evidence" aria-label="Success rates before and after adding IntentWAM">
             <thead><tr><th scope="col">Success rate <span class="metric-unit">(%)</span><small>Baseline → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
             <tbody>
@@ -155,6 +169,10 @@
             </dl>
           </div>
         </details>
+        <div class="paper-insight">
+          <h4>Research insight</h4>
+          <p>There are many ways to describe a task and many ways to carry it out. So when do two instructions express the same intent? One way to tell is to ask whether, in the same scene, they imply the same distribution over possible futures.</p>
+        </div>
       </article>
     </section>
     <section aria-labelledby="challenges">
@@ -169,7 +187,7 @@
         <div>
         <div class="entry-head"><p class="venue">IROS 2025 Workshop</p><p class="date">Oct 2025</p></div>
         <h3>Challenge of Multimodal Robot Learning in InternUtopia and Real World</h3>
-        <p class="summary">The team fine-tuned GR00T for language-guided tabletop manipulation and placed <strong>fourth overall</strong> in the Vision-Language Manipulation track. Online simulation accounted for 40% of the score and on-site robot trials for 60%.</p>
+        <p class="summary">Fine-tuned GR00T for language-guided tabletop manipulation. The team placed <strong>fourth overall</strong> in the Vision-Language Manipulation track across online simulation (40%) and on-site robot trials (60%).</p>
         <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">Challenge website</a></div>
         </div>
       </article>
@@ -181,9 +199,9 @@
         <p class="role">Embodied AI Algorithm Intern</p>
         <ul>
           <li><strong>Model training.</strong> Trained and evaluated π0.5, GR00T, and OpenWAM on real-robot data for bimanual and mobile manipulation.</li>
-          <li><strong>Real-time control.</strong> Integrated Real-Time Chunking (RTC) into π0.5 and evaluated continuity between action chunks on physical robots.</li>
+          <li><strong>Real-time control.</strong> Integrated Real-Time Chunking (RTC) into π0.5 and tested how smoothly physical robots switched to new action chunks while inference ran asynchronously.</li>
           <li><strong>Human-in-the-loop RL.</strong> Reproduced HIL-SERL and RLT and built a training loop that uses human interventions and online robot interactions to update the policy.</li>
-          <li><strong>Manuscripts.</strong> The internship led to <a href="#submitted">IntentWAM</a> (submitted) and a second manuscript in preparation.</li>
+          <li><strong>Manuscripts.</strong> <a href="#submitted">IntentWAM</a> is under review. A second manuscript is in preparation.</li>
         </ul>
         <div class="demo-gallery" id="demos">
           <figure class="demo">
@@ -224,7 +242,7 @@
         <ul>
           <li><strong>Policy evaluation.</strong> Evaluated OpenVLA, 3D Diffusion Policy, FlowPolicy, and π0 on tasks involving 3D perception and planning.</li>
           <li><strong>Real-robot experiments.</strong> Designed experiments with logistics robot arms and mobile platforms to assess policy stability and generalization in grasping, sorting, and material handling.</li>
-          <li><strong>Research outcome.</strong> Led <a href="#research">ForeDiffusion</a> from the initial research question through policy design, implementation, and evaluation. The paper was published at AAAI 2026.</li>
+          <li><strong>Research outcome.</strong> Designed, implemented, and evaluated <a href="#research">ForeDiffusion</a>, a foresight-conditioned diffusion policy published at AAAI 2026.</li>
         </ul>
       </article>
       <article class="entry">
@@ -234,6 +252,17 @@
           <li><strong>Object detection.</strong> Preprocessed and augmented images with Python and OpenCV, then trained and evaluated detectors in PyTorch and Darknet.</li>
           <li><strong>Video behavior recognition.</strong> Investigated how Gaussian mixture models and convolutions could be combined to detect and classify behavior in video.</li>
         </ul>
+      </article>
+    </section>
+    <section class="education" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <article class="entry">
+        <div class="entry-head"><h3>Shenzhen University</h3><p class="date">Sep 2024 – Jun 2027</p></div>
+        <p class="degree">Master’s in Artificial Intelligence <span>· Shenzhen, China</span></p>
+      </article>
+      <article class="entry">
+        <div class="entry-head"><h3>Zhongkai University of Agriculture and Engineering</h3><p class="date">Oct 2020 – Jun 2024</p></div>
+        <p class="degree">Bachelor’s in Data Science and Big Data Technology <span>· Guangzhou, China</span></p>
       </article>
     </section>
     <section aria-labelledby="awards">
@@ -260,7 +289,8 @@
     </div>
   </dialog>
   <script src="assets/js/section-nav.js" defer></script>
-  <script src="assets/js/robot-nav.js" defer></script>
+  <script src="assets/js/robot/arm.js" defer></script>
+  <script src="assets/js/trajectory.js" defer></script>
   <script src="assets/js/demo-viewer.js?v=silent" defer></script>
   <script src="assets/js/research-figures.js" defer></script>
   <script src="assets/publications/forediffusion/explorer.js" defer></script>

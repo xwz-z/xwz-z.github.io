@@ -213,9 +213,9 @@
       {base,shade:selected ? .67 : .23,offset:transitioning ? 420 : 0});
   }
 
-  const introduction=['','',ink,t('Where should the forecast enter?','预测特征应在哪里注入？'),
-    t('Moving the forecast from the input to the decoder raised mean MetaWorld success from 67.7% to 70.3%. Very Hard gained 9 points, while Hard fell by 1.',
-      '将预测特征从输入端移至解码器，MetaWorld 平均成功率从 67.7% 升至 70.3%。Very Hard 子组提高 9 个百分点，Hard 子组下降 1 个百分点。')];
+  const introduction=['','',ink,t('Why inject the forecast in the decoder?','为什么在解码器中引入预测？'),
+    t('An early forecast passes through the full encoder. Injecting it just before upsampling gives the denoiser a direct path to the forecast as it refines the action sequence.',
+      '在输入端加入的预测特征要经过整个编码器。将其放在上采样之前，去噪网络在逐步修正动作序列时就能直接利用预测信息。')];
   let active=null;
   function describe(id) {
     active=id;
@@ -234,16 +234,18 @@
     jump.textContent=page?t('← Overview','← 整体架构'):t('Injection ablation →','注入位置消融 →');
   }
 
-  // Each row is a selectable variant. The published statistics stay visible for comparison.
-  table.innerHTML='<div class="fx-head"><h4>'+t('Select a row to trace the forecast path','选择一行查看预测特征的路径')+
+  // Table 3 reports a separate benchmark mean, not the mean of the three groups.
+  const labels=['Medium','Hard','Very Hard',t('Average','平均')];
+  table.innerHTML='<div class="fx-head"><h4>'+t('MetaWorld · injection sites','MetaWorld · 注入位置消融')+
     '</h4><a href="https://arxiv.org/pdf/2601.12925#page=7">'+t('Table 3 ↗','论文表 3 ↗')+'</a></div>'+
-    '<div class="fx-stats"><span>'+t('MetaWorld · success (%)','MetaWorld · 成功率 (%)')+'</span>'+
-    '<span>Medium</span><span>Hard</span><span>Very Hard</span><span>'+t('Average','平均')+'</span></div>'+
-    sites.map(row=>button('fx-row','<span>'+row.label+'</span>'+
-      row.data.slice(0,3).map(v=>'<span>'+v+'</span>').join('')+
-      '<span><b>'+row.data[3]+'</b> ± '+row.data[4]+'</span>')).join('')+
-    '<small>'+t('Highlighted paths illustrate the injection sites. Values follow Table 3.',
-      '高亮路径表示条件注入位置，数值来自论文表 3。')+'</small>';
+    '<div class="fx-options">'+sites.map(row=>button('fx-choice',row.label)).join('')+'</div>'+
+    '<div class="fx-chart" aria-live="polite" aria-atomic="true">'+
+      '<div class="fx-line fx-key"><span>'+t('Success','成功率')+'</span>'+
+      '<div class="fx-axis" aria-hidden="true"><span>40%</span><span>60%</span><span>80%</span></div>'+
+      '<span class="fx-ref"></span><span class="fx-pick"></span><span>'+t('Δ (pp)','差值')+'</span></div>'+
+      labels.map(label=>'<div class="fx-line"><span>'+label+'</span>'+
+        '<div class="fx-scale" aria-hidden="true"><i></i></div><span></span><strong></strong><span></span></div>').join('')+
+    '</div><small></small>';
   const rows=[...table.querySelectorAll('button')];
   rows.forEach((btn,i)=>{
     btn.addEventListener('click',()=>{
@@ -255,6 +257,24 @@
   });
   function markSite() {
     rows.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===site)));
+    // Compare the two injection sites to each other, and removal to mid-stage.
+    const ref=sites[site===2?1:2], picked=sites[site];
+    table.querySelector('.fx-ref').textContent=ref.label;
+    table.querySelector('.fx-pick').textContent=picked.label;
+    const position=value=>(value-40)*2.5+'%';
+    table.querySelectorAll('.fx-scale').forEach((scale,i)=>{
+      const a=ref.data[i], b=picked.data[i], diff=+(b-a).toFixed(1);
+      scale.style.setProperty('--from',position(a));
+      scale.style.setProperty('--to',position(b));
+      const [, , before, after, delta]=scale.parentElement.children;
+      before.textContent=a+'%';
+      after.textContent=b+'%';
+      delta.textContent=(diff>0?'+':'−')+Math.abs(diff);
+      delta.classList.toggle('fx-loss',diff<0);
+    });
+    const mean=row=>row.label+' '+row.data[3]+' ± '+row.data[4];
+    table.querySelector('small').textContent=t('Reported averages (%)','差值单位为百分点。论文报告的平均成功率（%）')+
+      ' · '+mean(ref)+'  /  '+mean(picked);
   }
 
   // Map the network rectangle in Fig. 2 to the full Fig. 3 viewport.

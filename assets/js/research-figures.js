@@ -247,5 +247,13 @@ const researchFigures = (() => {
       if(!e.target.open)resize(false);
     });
   }
+  // Derive the interval marks from the visible values in both translations.
+  for (const cell of document.querySelectorAll(".evidence td:has(strong)")) {
+    const [a,b]=cell.textContent.split("→").map(parseFloat);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) continue;
+    cell.classList.add("paired");
+    cell.style.setProperty("--low",Math.min(a,b)+"%");
+    cell.style.setProperty("--high",Math.max(a,b)+"%");
+  }
   return {addControls,paint,shape,stop,observe,bind,hotspot,explain,reduced,t,cn};
 })();

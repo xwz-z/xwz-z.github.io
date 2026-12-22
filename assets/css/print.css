@@ -1,0 +1,67 @@
+.demo-preview img {width:100%;height:100%;object-fit:contain}
+@media print {
+  .demo-preview img {display:block}
+  @page {size:A4;margin:10mm 12mm}
+  :root {font-size:12px;line-height:1.42;--paper:white;print-color-adjust:exact}
+  .section-nav, .language-switch, .reading-bar, .contact .export-profile,
+  .demo-expand, .preview-toggle, .demo figcaption span, dialog, .iw-evidence button svg {display:none!important}
+  .demo-preview:has(.print-poster) video {display:none}
+  .iw-evidence button {display:inline;color:inherit}
+  .iw-evidence tr:has([aria-pressed=true]) {background:transparent}
+  .page-content {padding:0}
+  .profile .identity {margin-top:0}
+  .study .paper-insight {display:block;margin:.75rem 0 0;padding:.65rem 0 0;font-size:.94rem}
+  .paper-insight h4 {display:inline;margin-right:.55rem}
+  .paper-insight p {display:inline}
+  .intro, .study {line-height:1.5}
+  .page-content > :is([aria-labelledby="research"],.submissions) {padding-top:1.8rem}
+  main#about {display:block;width:100%;padding:0}
+  .profile {display:block;position:static;max-height:none;overflow:visible;margin:0;padding:0}
+  .identity {display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+  .profile h1 {font-size:2.5rem}
+  .profile .contact {margin:0;display:grid;gap:0;font-size:.95rem}
+  .contact > * {min-height:1.5rem}
+  .contact .github-label {display:none}
+  .contact .github-address {display:inline}
+  details,.intro>h2 {display:none!important}
+  .intro .bio,.intro .bio:first-of-type {font:inherit;line-height:1.55;display:inline}
+  .interests {margin-top:.65rem;text-wrap:balance}
+  .interests p {display:inline;line-height:1.55}
+  .interests h3 {margin-bottom:.22rem}
+  .page-content > section {padding-top:1.15rem}
+  .page-content > section > h2 {font-size:1.54rem;margin-bottom:.68rem}
+  section[aria-labelledby="challenges"] {break-before:page;padding-top:0}
+  :root:lang(zh-CN) {font-size:12.5px}
+  html:lang(en) .page-content > :is([aria-labelledby="research"],.submissions) {padding-top:1.6rem}
+  html:lang(en) .study .paper-insight {margin-top:.5rem;padding-top:.35rem}
+  html:lang(en) .study :is(.authors,.summary,.evidence) {margin-top:.36rem}
+  html:lang(en) .study .evidence td {padding-block:.17rem}
+  html:lang(en) .page-content > section > h2 {margin-bottom:.5rem}
+  section[aria-labelledby="challenges"] .publication {--plate:17%}
+  section[aria-labelledby="challenges"] ~ section {padding-top:.85rem}
+  section[aria-labelledby="challenges"] ~ section > h2 {margin-bottom:.4rem}
+  .page-content .education .entry + .entry {margin-top:.55rem;padding-top:0}
+  .degree {margin:0}
+  .entry-head {flex-direction:row}
+  .entry-head h3 {font-size:1.1rem}
+  .role {margin:.1rem 0 .32rem}
+  .entry + .entry {margin-top:.65rem;padding-top:.65rem}
+  .study,.entry,.demo-gallery {break-inside:avoid}
+  .publication {--plate:23%;--gap:1.4rem;row-gap:0}
+  .publication h3 {font-size:1.24rem}
+  .summary,.authors,.evidence,.links {margin-top:.42rem}
+  .evidence {font-size:.9rem}
+  .demo-gallery {grid-template-columns:repeat(3,minmax(0,1fr));margin:.65rem 0}
+  .demo-preview {margin-bottom:.4rem}
+  .awards li + li {margin-top:.3rem}
+  [aria-labelledby="awards"] {break-inside:avoid}
+  .study :is(.authors,.summary,.evidence) {margin-top:.65rem}
+  .study .evidence td {padding-block:.3rem}
+  html:lang(en) .entry ul {line-height:1.36}
+  html:lang(en) .entry li + li {margin-top:.25rem}
+  html:lang(en) .challenge-figure figcaption {white-space:nowrap;font-size:.75rem}
+  html:lang(en) .entry + .entry {padding-top:.5rem;margin-top:.5rem}
+  html:lang(en) .education .entry + .entry {padding-top:0}
+  html:lang(zh-CN) .entry ul {line-height:1.65}
+  html:lang(zh-CN) .entry li + li {margin-top:.55rem}
+}

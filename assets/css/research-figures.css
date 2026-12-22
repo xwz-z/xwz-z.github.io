@@ -44,28 +44,54 @@
 .fx-head { display: flex; gap: .6rem; align-items: baseline; justify-content: space-between; margin-bottom: .65rem; }
 .fx-head h4 { font: 600 1.15rem/1.4 var(--serif); color: var(--ink); }
 .fx-head a { white-space: nowrap; }
-.fx-stats, .fx-row {
-  display: grid; grid-template-columns: 1.65fr repeat(3,1fr) 1.38fr;
-  align-items: center; gap: .25rem; width: 100%; text-align: right;
+/* Shared horizontal scale for the Table 3 comparisons. */
+.fx-options {display:flex; gap:.35rem; margin-bottom:.7rem}
+.fx-ready .fx-choice {
+  font:500 .84rem/1.3 var(--sans); color:var(--secondary); padding:.45rem .8rem;
+  background:var(--tint); border-radius:.32rem;
 }
-.fx-stats { color: var(--muted); font-size: .795rem; padding: 0 .8rem .38rem; border-bottom: 1px solid var(--line); }
-.fx-ready .fx-row {
-  font-size: .9rem; line-height: 1.48; color: var(--body); padding: .56rem .8rem;
-  border-bottom: 1px solid var(--line);
+.fx-choice:hover {color:var(--accent)}
+.fx-choice[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.fx-line {
+  display:grid; grid-template-columns:5.1rem minmax(0,1fr) repeat(2,5.5rem) 4rem;
+  gap:.5rem; align-items:center; text-align:right; font-size:.84rem;
+  padding:.3rem 0; line-height:1.45;
 }
-.fx-row span:first-child, .fx-stats span:first-child { text-align: left; }
-.fx-row span:first-child { font-weight: 550; display: flex; align-items: center; gap: .6rem; }
-.fx-row span:first-child::before { content: ""; width: .6rem; height: .6rem; border: 1px solid #9c9992; border-radius: 50%; }
-.fx-row[aria-pressed=true] { background: #eaf3f6; color: #065476; }
-.fx-row[aria-pressed=true] span:first-child::before { background: currentColor; box-shadow: inset 0 0 0 2px #fff; border-color: currentColor; }
-.fx-row[aria-pressed=false]:hover { background: var(--tint); }
+.fx-line > :first-child {text-align:left}
+.fx-line:last-child {border-top:1px solid var(--line);margin-top:.12rem;padding-top:.45rem}
+.fx-key {color:var(--muted);font-size:.79rem;border-bottom:1px solid var(--line)}
+.fx-key + .fx-line {margin-top:.2rem}
+.fx-axis,.fx-scale {margin-inline:.95rem}
+.fx-axis {display:flex; justify-content:space-between; font-size:.72rem}
+.fx-axis span:first-child {transform:translateX(-50%)}
+.fx-axis span:last-child {transform:translateX(50%)}
+.fx-scale {position:relative;height:1px;background:var(--line)}
+.fx-scale i,.fx-scale::before,.fx-scale::after {position:absolute;top:50%;background:var(--accent)}
+.fx-scale i {left:min(var(--from),var(--to));right:calc(100% - max(var(--from),var(--to)));height:2px;transform:translateY(-50%);opacity:.65}
+.fx-scale::before,.fx-scale::after,.fx-key :is(.fx-ref,.fx-pick)::before {
+  content:"";width:.46rem;height:.46rem;border-radius:50%;transform:translate(-50%,-50%);left:var(--to);
+}
+.fx-key :is(.fx-ref,.fx-pick)::before {display:inline-block;transform:none;margin-right:.3rem;background:var(--accent)}
+.fx-scale::before,.fx-key .fx-ref::before {left:var(--from);background:var(--paper);border:1.4px solid var(--muted)}
+.fx-line strong,.fx-pick {color:var(--accent)}
+.fx-loss {font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference) {
+  .fx-scale::before,.fx-scale::after,.fx-scale i {transition:left .45s ease,right .45s ease}
+}
+@container (max-width: 35rem) {
+  .fx-line {grid-template-columns:4.3rem 1fr 1fr 3.7rem;gap:.2rem;font-size:.77rem}
+  .fx-axis {grid-column:1/-1;grid-row:2;margin:.15rem 0 0;font-size:.67rem}
+  .fx-axis span:first-child,.fx-axis span:last-child {transform:none}
+  .fx-scale {grid-column:1/-1;grid-row:2;margin:.4rem .3rem}
+  .fx-ready .fx-choice {padding:.55rem .48rem;font-size:.78rem}
+  .fx-key {font-size:.72rem;grid-template-columns:4rem 1fr 1fr 3.3rem}
+  .fx-key :is(.fx-ref,.fx-pick)::before {margin-right:.17rem;width:.35rem;height:.35rem}
+}
 @media screen and (prefers-color-scheme: dark) {
   /* The numbered markers sit on the original white figure. */
   .fx-hit i { background: #973a34; }
   .fx-reading div { --note-ink: color-mix(in srgb, var(--flow-color) 48%, white); border-color: var(--note-ink); }
   .fx-reading [data-pinned]::before { background: var(--tint); color: var(--note-ink); }
-  .fx-row[aria-pressed=true] { background: #20353e; color: #a2dcf5; }
-  .fx-row[aria-pressed=true] span:first-child::before { box-shadow: inset 0 0 0 2px #20353e; }
 }
 .fx-data small { display: block; margin-top: .53rem; color: var(--muted); font-size: .79rem; line-height: 1.5; }
 @container (max-width: 35rem) {
@@ -75,19 +101,11 @@
   .fx-ready .fx-jump { padding: .5rem 0 .12rem .95rem; }
   .fx-head h4 { font-size: 1.01rem; }
   .fx-head a { font-size: .76rem; }
-  .fx-stats, .fx-ready .fx-row { grid-template-columns: 1.4fr .9fr .68fr 1fr 1.42fr; font-size: .77rem; padding-inline: .18rem; }
-  .fx-stats { font-size: .69rem; line-height: 1.3; }
-  .fx-ready .fx-row { min-height: 2.65rem; }
-  .fx-row span:first-child { gap: .3rem; }
-  .fx-row span:first-child::before { flex: none; width: .42rem; height: .42rem; }
   .fx-hit i { width: 1.25rem; font-size: .8rem; }
 }
 @container (max-width: 20rem) {
-  .fx-row span:last-child b { display: block; }
-  .fx-row span:first-child::before { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .fx-row, .fx-hit i { transition: background .2s, color .2s; }
 }
 @media print {
   .fx-ready .fdx { display: none; }
@@ -166,4 +184,16 @@
 }
 @media print {
   .iw-ready > .contributions { display: block; }
+}
+
+/* The short rule spans the measured interval on a 0–100% scale. */
+@media screen {
+  .evidence .paired {position:relative}
+  .evidence .paired::after {
+    content:"";display:block; height:3px;margin:.28rem 0 .15rem auto;
+    width:min(100%,8rem);border-radius:2px;
+    background:linear-gradient(to right,var(--line) var(--low),var(--accent) var(--low) var(--high),var(--line) var(--high));
+  }
+  .iw-evidence:has([aria-pressed=true]) tr:has([aria-pressed=false]) .paired::after {opacity:.35}
+  .iw-evidence tr:has([aria-pressed=true]) {background:transparent}
 }

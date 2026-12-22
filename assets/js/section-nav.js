@@ -1,6 +1,6 @@
 (() => {
   let nav, toggle, sections, bar, identity, menu, address;
-  let language, mobileLanguage, lastActive;
+  let language, mobileLanguage, lastActive, requested, wasAtEnd;
   const compact = matchMedia('(max-width: 63.999rem)');
   function closeMenu() {
     nav.removeAttribute('data-floating');
@@ -10,9 +10,17 @@
   function highlight() {
     scheduled = false;
     const top = Math.min(120, innerHeight * .2);
-    const current = sections.filter(({heading}) => heading.getBoundingClientRect().top <= top).pop();
+    const current = sections.findLast(({heading}) => {
+      const threshold = heading.id === 'education' ? Math.max(top, innerHeight * .48) : top;
+      return heading.getBoundingClientRect().top <= threshold;
+    });
     const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const active = atEnd ? sections[sections.length - 1] : current || sections[0];
+    // The final headings can share the same scroll position on tall screens.
+    if (wasAtEnd && !atEnd) requested = null;
+    wasAtEnd = atEnd;
+    const selected = atEnd && sections.find(({link, heading}) =>
+      link.hash === requested && heading.getBoundingClientRect().top >= 0);
+    const active = selected || (atEnd ? sections.at(-1) : current || sections[0]);
     if (bar) {
       bar.hidden = !compact.matches || identity.getBoundingClientRect().bottom > 0;
       if (bar.hidden) closeMenu();
@@ -21,6 +29,7 @@
     }
     if (lastActive === active) return;
     lastActive = active;
+    nav.style.setProperty('--section-index', sections.indexOf(active));
     // Both translations use the same anchors. Keep the plain URL for the introduction.
     const hash = active === sections[0] ? '' : active.link.hash;
     if (language) language.hash = hash;
@@ -31,6 +40,7 @@
     }
   }
   function init() {
+    requested = location.hash;
     nav = document.querySelector('.section-nav');
     bar = document.querySelector('.reading-bar');
     identity = document.querySelector('.identity');
@@ -43,6 +53,7 @@
     sections = [...nav.querySelectorAll('.section-links a[href^="#"]')].map(link => ({
       link, heading: document.getElementById(link.hash.slice(1))
     }));
+    nav.style.setProperty('--section-count', sections.length);
     language = document.querySelector('.language-switch a');
     lastActive = undefined;
     if (bar && language) {
@@ -61,6 +72,8 @@
     } else if (toggle.contains(event.target)) {
       toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
     } else if (nav.contains(event.target) && event.target.closest('a')) {
+      requested = event.target.closest('a').hash;
+      schedule();
       toggle.setAttribute('aria-expanded', 'false');
       closeMenu();
     } else if (bar) {
@@ -84,8 +97,21 @@
     }
   }
   window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('hashchange', () => {
+    requested = location.hash;
+    schedule();
+  });
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
   document.addEventListener('profilelanguagechange', init);
   init();
 })();
+
+// Keep stills for visitors using the browser's native print command.
+for (const video of document.querySelectorAll('.demo-preview video[poster]')) {
+  const poster = new Image();
+  poster.className = 'print-poster';
+  poster.alt = '';
+  poster.src = video.poster;
+  video.after(poster);
+}

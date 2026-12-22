@@ -40,9 +40,9 @@
       share:[['tokens',violet,0]]}
   };
   const topics={
-    all:['','',ink,t('Shared task intent','共享任务意图'),
-      t('Learned queries combine the instruction, camera views and robot state into ForeIntent, the sole task condition for both branches.',
-        '可学习的查询向量融合指令、多视角观测与机器人状态，形成两个分支共享的唯一任务条件 ForeIntent。')],
+    all:['','',ink,t('Why share task intent?','为什么让两个分支共享任务意图？'),
+      t('Moving the bowl and placing the cheese in it are both plausible, but only one follows the instruction. ForeIntent encodes the intended change before denoising and serves as the sole task condition for both video and action.',
+        '移动碗和把奶油奶酪放进碗里都符合物理规律，只有后者符合指令。ForeIntent 在去噪前表征任务要求的变化，作为视频预测与动作生成共享的唯一任务条件。')],
     build:['blocks first task views state queries z grid','build',ink,t('What defines the task?','任务意图如何形成？'),
       t('Before each action chunk, learned queries combine the instruction, current camera views and robot state in the video DiT. The resulting grid of tokens is ForeIntent.',
         '在每个动作片段去噪前，可学习的查询向量在视频 DiT 中融合语言指令、当前多视角观测与机器人状态，形成时空表征 ForeIntent。')],

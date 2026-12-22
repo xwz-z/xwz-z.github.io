@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/research-figures.css">
-  <link rel="stylesheet" href="assets/css/robot-nav.css">
+  <link rel="stylesheet" href="assets/css/print.css">
 </head>
 <body>
   <main id="about">
@@ -29,6 +29,7 @@
     </div>
     <div class="profile">
       <div class="identity">
+        <img class="portrait" src="assets/profile/weize-xie.jpg" width="720" height="480" alt="谢伟泽在 AAAI 会议现场">
         <h1>Weize Xie<span class="name-zh" lang="zh-CN">（谢伟泽）</span></h1>
         <address class="contact">
           <span class="email-address">
@@ -46,16 +47,24 @@
             <span class="github-label">GitHub</span>
             <span class="github-address">github.com/xwz-z</span>
           </a>
+          <a class="export-profile" href="assets/downloads/Weize-Xie-ZH.pdf" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.25H5.75A1.75 1.75 0 0 0 4 4v16c0 .97.78 1.75 1.75 1.75h12.5c.97 0 1.75-.78 1.75-1.75V8.75Z"/><path d="M13.25 2.5v5A1.5 1.5 0 0 0 14.75 9h5M12 11.5v6m-2.75-2.6L12 17.65l2.75-2.75"/></svg>
+            下载 PDF
+          </a>
         </address>
       </div>
-      <nav class="section-nav" aria-label="页内目录">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">页内目录</button>
+      <nav class="section-nav contents" aria-label="页内目录">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-links">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h9"/></svg>
+          页内目录
+        </button>
         <div class="section-links" id="section-links">
           <a href="#about">个人简介</a>
           <a href="#research">已发表论文</a>
           <a href="#submitted">在投论文</a>
           <a href="#challenges">机器人竞赛</a>
           <a href="#experience">实习经历</a>
+          <a href="#education">教育经历</a>
           <a href="#awards">荣誉与奖项</a>
         </div>
       </nav>
@@ -68,8 +77,8 @@
       <p class="bio">此前，我在大湾区大学参加联合培养，并在广东省人工智能与数字经济实验室（深圳）和珠海复旦创新研究院实习。</p>
       <section class="interests" aria-labelledby="interests-heading" lang="zh-CN">
         <h3 id="interests-heading">研究方向</h3>
-        <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，关注生成式策略、<span class="compound">视觉–语言–动作模型（VLA）</span>与<span class="compound">世界动作模型（WAM）</span>的交叉问题。</p>
-        <p>我尤其关心，如何表征多模态观测、任务意图以及物理环境接下来的变化，让机器人根据持续获得的反馈调整动作。我希望将基础模型的先验知识与表征学习相结合，使机器人在开放环境中也能将习得的操作能力迁移到新场景。</p>
+        <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，长期目标是使机器人能够将对物理世界的理解转化为有效且具有泛化能力的行动。</p>
+        <p>我尤其关注<strong>面向机器人动作的多模态表征学习</strong>，重点研究应当从不同模态中学习怎样的表征，以及这些表征如何引导动作生成。</p>
       </section>
     </header>
     <section aria-labelledby="research">
@@ -84,8 +93,8 @@
         <div class="paper-copy">
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
-          <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 共同第一作者）</span></p>
-          <p class="summary">ForeDiffusion 预测下一帧的观测特征，在解码器上采样前注入这些特征，引导动作序列逐步去噪。</p>
+          <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 同等贡献）</span></p>
+          <p class="summary">现有扩散策略主要依赖短期观测生成动作，缺乏对未来场景变化的显式建模。ForeDiffusion 在隐空间中预测下一时刻的观测表征，并将其与当前观测共同作为条件，引导每一步动作去噪。通过引入未来观测一致性损失，实现未来预测与动作生成的联合优化。</p>
           <table class="evidence fd-evidence" aria-label="仿真任务平均成功率，基线 → ForeDiffusion">
             <thead><tr><th scope="col">仿真评测</th><th scope="col">基线</th><th scope="col">平均成功率</th></tr></thead>
             <tbody>
@@ -118,6 +127,10 @@
             </fieldset>
           </div>
         </details>
+        <div class="paper-insight">
+          <h4>研究洞察</h4>
+          <p>最初只是希望对未来的预判能够帮助动作去噪。后来觉得，预测未来本身也是一种充分利用示范数据的方式。机器人在学习如何行动的同时，也在学习环境会如何随之变化，或许一些关于物理世界的常识就是这样习得的。</p>
+        </div>
       </article>
     </section>
     <section class="submissions" aria-labelledby="submitted">
@@ -129,9 +142,10 @@
           </a>
         </div>
         <div class="paper-copy">
+          <p class="venue">审稿中</p>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">在 ForeDiffusion 中，预测的未来特征直接引导动作去噪。在 IntentWAM 中，未来帧的视觉特征在训练时监督任务意图表征 ForeIntent，视频预测和动作生成共享这一表征。</p>
+          <p class="summary">在面对分布外任务时，世界动作模型仍容易沿用熟悉的操作模式，忽略当前任务意图。IntentWAM 结合任务指令、当前观测与机器人状态，在去噪前构建统一的时空任务意图表征 ForeIntent，作为视频预测与动作生成唯一的任务条件。通过多视角未来帧中对应位置的隐特征监督，将任务意图锚定于未来场景。</p>
           <table class="evidence iw-evidence" aria-label="基线与加入 IntentWAM 后的成功率">
             <thead><tr><th scope="col">成功率 <span class="metric-unit">(%)</span><small>基线 → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
             <tbody>
@@ -155,6 +169,10 @@
             </dl>
           </div>
         </details>
+        <div class="paper-insight">
+          <h4>研究洞察</h4>
+          <p>同一个任务可以有很多种说法，也可以有很多种做法。那怎样判断两条不同的指令表达的是同一个意图？或许可以看看，在相同的场景下，它们是否指向相同的未来分布。</p>
+        </div>
       </article>
     </section>
     <section aria-labelledby="challenges">
@@ -169,7 +187,7 @@
         <div>
         <div class="entry-head"><p class="venue">IROS 2025 Workshop</p><p class="date">2025 年 10 月</p></div>
         <h3>面向开放环境的多模态机器人操作学习研究</h3>
-        <p class="summary">团队微调 GR00T 策略，使机械臂能根据桌面视觉观测和自然语言指令执行操作。在视觉语言操作赛道，团队获<strong>综合第四名</strong>。线上仿真与现场真机评测分别占总分的 40% 和 60%。</p>
+        <p class="summary">微调 GR00T 策略，使机械臂能根据语言指令和视觉观测完成开放桌面操作。团队在视觉语言操作赛道获<strong>综合第四名</strong>，线上仿真与现场真机评测分别占总分的 40% 和 60%。</p>
         <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">赛事官网</a></div>
         </div>
       </article>
@@ -181,9 +199,9 @@
         <p class="role">具身智能算法实习生</p>
         <ul>
           <li><strong>模型训练：</strong>基于真机数据训练 π0.5、GR00T 和 OpenWAM，并在双臂与移动操作任务中评估策略。</li>
-          <li><strong>实时控制：</strong>在 π0.5 中集成实时动作分块（RTC），并在真机上评估相邻动作片段的衔接。</li>
+          <li><strong>实时控制：</strong>在 π0.5 中集成实时动作分块（RTC），在真机上评估异步推理时相邻动作片段能否平滑衔接。</li>
           <li><strong>人在环强化学习：</strong>复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互更新策略的训练流程。</li>
-          <li><strong>论文成果：</strong><a href="#submitted">IntentWAM</a> 已投稿，另一篇论文正在准备投稿。</li>
+          <li><strong>论文成果：</strong><a href="#submitted">IntentWAM</a> 正在审稿中，另一篇论文正在准备投稿。</li>
         </ul>
         <div class="demo-gallery" id="demos">
           <figure class="demo">
@@ -224,7 +242,7 @@
         <ul>
           <li><strong>策略评估：</strong>在三维感知与规划任务中评估 OpenVLA、3D Diffusion Policy、FlowPolicy 和 π0 等策略。</li>
           <li><strong>真机实验：</strong>设计物流机械臂与移动平台实验，在抓取、分拣和搬运任务中评估策略的稳定性与泛化能力。</li>
-          <li><strong>研究成果：</strong>主导 <a href="#research">ForeDiffusion</a> 项目，负责研究问题的提出、策略设计、模型实现与实验评估。论文发表于 AAAI 2026。</li>
+          <li><strong>研究成果：</strong>设计、实现并评估了基于未来观测预测的扩散策略 <a href="#research">ForeDiffusion</a>，论文发表于 AAAI 2026。</li>
         </ul>
       </article>
       <article class="entry">
@@ -234,6 +252,17 @@
           <li><strong>目标检测：</strong>使用 Python 和 OpenCV 进行图像预处理与数据增强，并在 PyTorch 和 Darknet 中训练、评估目标检测模型。</li>
           <li><strong>视频行为识别：</strong>参与视频行为识别实验，研究如何结合高斯混合模型与卷积运算检测并分类目标行为。</li>
         </ul>
+      </article>
+    </section>
+    <section class="education" aria-labelledby="education">
+      <h2 id="education">教育经历</h2>
+      <article class="entry">
+        <div class="entry-head"><h3>深圳大学</h3><p class="date">2024 年 9 月至 2027 年 6 月</p></div>
+        <p class="degree">人工智能硕士（在读） <span>· 深圳</span></p>
+      </article>
+      <article class="entry">
+        <div class="entry-head"><h3>仲恺农业工程学院</h3><p class="date">2020 年 10 月至 2024 年 6 月</p></div>
+        <p class="degree">数据科学与大数据技术学士 <span>· 广州</span></p>
       </article>
     </section>
     <section aria-labelledby="awards">
@@ -260,7 +289,8 @@
     </div>
   </dialog>
   <script src="assets/js/section-nav.js" defer></script>
-  <script src="assets/js/robot-nav.js" defer></script>
+  <script src="assets/js/robot/arm.js" defer></script>
+  <script src="assets/js/trajectory.js" defer></script>
   <script src="assets/js/demo-viewer.js?v=silent" defer></script>
   <script src="assets/js/research-figures.js" defer></script>
   <script src="assets/publications/forediffusion/explorer.js" defer></script>

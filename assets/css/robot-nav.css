@@ -1,8 +1,8 @@
 /* The guide is a progressive enhancement to the same six anchor links. */
 .nav-robot, .nav-track, .nav-cube, .nav-bot-icon, .bot-hint { display: none; }
 @media screen and (min-width: 64rem) {
-  .profile .section-nav.robo { margin-block: 1.7rem 1.9rem; }
-  .profile .section-nav.robo::before { margin-bottom: .95rem; }
+  .profile .section-nav.robo { margin-block: clamp(.75rem, 5dvh - 1.5rem, 1.4rem) 1.35rem; }
+  .profile .section-nav.robo::before { margin-bottom: .6rem; }
   .robo .section-links {
     --rail: 1.125rem;
     position: relative;
@@ -11,7 +11,7 @@
   }
   .robo .section-links a[href^="#"] {
     width: fit-content;
-    min-height: clamp(2.6rem, 5.45vh, 3rem);
+    min-height: clamp(2.4rem, 5.1dvh, 3rem);
     padding: .46rem 0 .46rem 2.8rem;
     font-size: .89rem;
     line-height: 1.4;
@@ -62,8 +62,8 @@
     .nav-cube { transition: color .2s; }
     .robo a:is(:hover,:focus-visible,.target) .nav-cube svg { transform: translateY(-2px) scale(1.18); }
   }
-  @media (min-height: 800px) {
-    .profile .section-nav.robo::before { margin-bottom: 1.25rem; }
+  @media (min-height: 850px) {
+    .profile .section-nav.robo::before { margin-bottom: 1rem; }
   }
 }
 @media screen and (max-width: 63.999rem) {
