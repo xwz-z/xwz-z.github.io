@@ -94,7 +94,7 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 同等贡献）</span></p>
-          <p class="summary">现有扩散策略主要依赖短期观测生成动作，缺乏对未来场景变化的显式建模。ForeDiffusion 在隐空间中预测下一时刻的观测表征，并将其与当前观测共同作为条件，引导每一步动作去噪。通过引入未来观测一致性损失，实现未来预测与动作生成的联合优化。</p>
+          <p class="summary">现有扩散策略主要依赖短期观测生成动作，缺乏对未来场景变化的显式建模。ForeDiffusion 基于当前观测特征，在隐空间中构建下一时刻的观测表征，并将两者共同作为条件，引导每一步动作去噪。通过未来观测一致性损失，利用真实的下一时刻观测表征提供监督，实现未来视图构建与动作生成的联合优化。</p>
           <table class="evidence fd-evidence" aria-label="仿真任务平均成功率，基线 → ForeDiffusion">
             <thead><tr><th scope="col">仿真评测</th><th scope="col">基线</th><th scope="col">平均成功率</th></tr></thead>
             <tbody>
@@ -171,7 +171,7 @@
         </details>
         <div class="paper-insight">
           <h4>研究洞察</h4>
-          <p>同一个任务可以有很多种说法，也可以有很多种做法。那怎样判断两条不同的指令表达的是同一个意图？或许可以看看，在相同的场景下，它们是否指向相同的未来分布。</p>
+          <p>一个兼具语义和时空结构的紧凑表征，似乎就足以同时指导未来想象与动作生成。更有意思的是，更紧凑的表征有时反而能带来更好的表现。或许，动作生成所需要的只是环境动力学中的一部分。能否通过训练将这部分动力学提炼出来，让动作专家更加专注于此？</p>
         </div>
       </article>
     </section>
@@ -198,11 +198,12 @@
         <div class="entry-head"><h3>远行光年（Velabot AI）</h3><p class="date">2026 年 5 月至今</p></div>
         <p class="role">具身智能算法实习生</p>
         <ul>
-          <li><strong>模型训练：</strong>基于真机数据训练 π0.5、GR00T 和 OpenWAM，并在双臂与移动操作任务中评估策略。</li>
-          <li><strong>实时控制：</strong>在 π0.5 中集成实时动作分块（RTC），在真机上评估异步推理时相邻动作片段能否平滑衔接。</li>
-          <li><strong>人在环强化学习：</strong>复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互更新策略的训练流程。</li>
-          <li><strong>论文成果：</strong><a href="#submitted">IntentWAM</a> 正在审稿中，另一篇论文正在准备投稿。</li>
+          <li><strong>模型训练与本体适配：</strong>面向双臂协作与移动操作，训练并评测 π0.5、GR00T 和 OpenWAM，针对 Nero 双臂、Unitree G1D 等平台分别适配多模态观测、状态表征与动作空间。</li>
+          <li><strong>实时策略执行：</strong>在 π0.5 中集成实时动作分块（RTC），通过异步重规划减轻推理延迟的影响，评估长程动态任务中的动作连续性与执行稳定性。</li>
+          <li><strong>强化学习：</strong>用离线强化学习优化 π0.5 的精细操作策略。复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互持续更新策略的训练闭环。</li>
+          <li><strong>机器人学习基础设施：</strong>搭建涵盖遥操作采集、数据处理、训练与真机部署的模块化系统。将机器人接口、模型运行时与推理服务解耦，适配不同本体及夹爪、灵巧手等末端执行器。</li>
         </ul>
+        <p class="research-output"><strong>科研成果：</strong><a href="#submitted">IntentWAM</a>（审稿中），另有一篇论文准备投稿。</p>
         <div class="demo-gallery" id="demos">
           <figure class="demo">
             <figcaption id="packaging-title"><strong>长程动态任务</strong><span>30 秒</span></figcaption>
@@ -240,17 +241,17 @@
         <div class="entry-head"><h3>广东省人工智能与数字经济实验室（深圳）</h3><p class="date">2024 年 9 月至 2025 年 7 月</p></div>
         <p class="role">算法研究实习生</p>
         <ul>
-          <li><strong>策略评估：</strong>在三维感知与规划任务中评估 OpenVLA、3D Diffusion Policy、FlowPolicy 和 π0 等策略。</li>
-          <li><strong>真机实验：</strong>设计物流机械臂与移动平台实验，在抓取、分拣和搬运任务中评估策略的稳定性与泛化能力。</li>
-          <li><strong>研究成果：</strong>设计、实现并评估了基于未来观测预测的扩散策略 <a href="#research">ForeDiffusion</a>，论文发表于 AAAI 2026。</li>
+          <li><strong>操作策略研究：</strong>复现并训练 OpenVLA、3D Diffusion Policy、FlowPolicy 和 π0，对比评测各策略的表现。</li>
+          <li><strong>扩散策略设计：</strong>提出并实现 ForeDiffusion，用预测的未来观测表征引导动作去噪，并在 Adroit 和 MetaWorld 仿真基准上完成对比与消融实验。</li>
+          <li><strong>真机实验：</strong>设计物流机械臂与移动平台的实验流程，在抓取、分拣和搬运任务中评估策略的稳定性与泛化能力。</li>
         </ul>
+        <p class="research-output"><strong>科研成果：</strong><a href="#research">ForeDiffusion</a>（AAAI 2026）</p>
       </article>
       <article class="entry">
         <div class="entry-head"><h3>珠海复旦创新研究院</h3><p class="date">2023 年 6 月至 2023 年 8 月</p></div>
         <p class="role">算法助理工程师</p>
         <ul>
-          <li><strong>目标检测：</strong>使用 Python 和 OpenCV 进行图像预处理与数据增强，并在 PyTorch 和 Darknet 中训练、评估目标检测模型。</li>
-          <li><strong>视频行为识别：</strong>参与视频行为识别实验，研究如何结合高斯混合模型与卷积运算检测并分类目标行为。</li>
+          <li><strong>计算机视觉：</strong>开展目标检测模型的训练与评测，参与基于高斯混合模型与卷积运算的视频行为识别研究。</li>
         </ul>
       </article>
     </section>

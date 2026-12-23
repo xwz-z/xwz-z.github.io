@@ -94,7 +94,7 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
-          <p class="summary">Diffusion policies typically rely on recent observations without explicitly modeling how the scene will change. ForeDiffusion predicts the next observation in latent space and uses both current and predicted features to guide each step of action denoising. Training combines the denoising loss with a consistency loss that aligns the prediction with features of the actual next observation.</p>
+          <p class="summary">Existing diffusion policies typically condition action generation on short observation histories without explicitly modeling future scene dynamics. ForeDiffusion constructs a latent representation of the next observation from current observation features and jointly conditions each denoising step on both representations. A future observation consistency loss supervises the constructed representation using the encoded ground-truth next observation, enabling joint optimization of future view construction and action generation.</p>
           <table class="evidence fd-evidence" aria-label="Simulation success rates, baseline → ForeDiffusion">
             <thead><tr><th scope="col">Simulation</th><th scope="col">Baseline</th><th scope="col">Success rate</th></tr></thead>
             <tbody>
@@ -129,7 +129,7 @@
         </details>
         <div class="paper-insight">
           <h4>Research insight</h4>
-          <p>The original idea was to look one step ahead to guide action denoising. In hindsight, predicting what happens next lets a robot learn more from each demonstration. As it learns how to act, it also learns how the world responds. Perhaps that’s how a robot begins to develop an intuition for physics.</p>
+          <p>The initial intuition was that anticipating future observations could help guide action denoising. In retrospect, predicting the future also offers a way to make better use of each demonstration. A robot learns not only how to act but also how its environment changes in response. Perhaps this is how an intuitive understanding of physical dynamics begins to emerge.</p>
         </div>
       </article>
     </section>
@@ -145,7 +145,7 @@
           <p class="venue">Under review</p>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="summary">On unfamiliar tasks, world action models can fall back on familiar routines and miss the intended goal. Before denoising, IntentWAM builds a shared representation of task intent, ForeIntent, from the instruction, current observations, and robot state. ForeIntent alone specifies the task for both video prediction and action generation. During training, its grid tokens predict latent features at corresponding positions in future frames across camera views.</p>
+          <p class="summary">On out-of-distribution tasks, world action models tend to revert to familiar manipulation behaviors, overlooking the intended task. IntentWAM integrates language instructions, current observations, and robot states into ForeIntent, a unified spatiotemporal representation of task intent formed prior to denoising. ForeIntent serves as the sole task condition for both video prediction and action generation. By supervising its grid tokens with corresponding latent features from future frames across camera views, IntentWAM anchors task intent in the anticipated future.</p>
           <table class="evidence iw-evidence" aria-label="Success rates before and after adding IntentWAM">
             <thead><tr><th scope="col">Success rate <span class="metric-unit">(%)</span><small>Baseline → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
             <tbody>
@@ -171,7 +171,7 @@
         </details>
         <div class="paper-insight">
           <h4>Research insight</h4>
-          <p>There are many ways to describe a task and many ways to carry it out. So when do two instructions express the same intent? One way to tell is to ask whether, in the same scene, they imply the same distribution over possible futures.</p>
+          <p>A compact representation that captures both task semantics and spatiotemporal structure seems sufficient to guide video prediction and action generation. What’s striking is that a more compact representation may sometimes work even better. Perhaps only certain aspects of the environment’s dynamics matter for choosing an action. Could a model learn to distill those dynamics so the action expert can focus on them?</p>
         </div>
       </article>
     </section>
@@ -198,11 +198,12 @@
         <div class="entry-head"><h3>Velabot AI</h3><p class="date">May 2026 – Present</p></div>
         <p class="role">Embodied AI Algorithm Intern</p>
         <ul>
-          <li><strong>Model training.</strong> Trained and evaluated π0.5, GR00T, and OpenWAM on real-robot data for bimanual and mobile manipulation.</li>
-          <li><strong>Real-time control.</strong> Integrated Real-Time Chunking (RTC) into π0.5 and tested how smoothly physical robots switched to new action chunks while inference ran asynchronously.</li>
-          <li><strong>Human-in-the-loop RL.</strong> Reproduced HIL-SERL and RLT and built a training loop that uses human interventions and online robot interactions to update the policy.</li>
-          <li><strong>Manuscripts.</strong> <a href="#submitted">IntentWAM</a> is under review. A second manuscript is in preparation.</li>
+          <li><strong>Model training &amp; adaptation.</strong> Trained and evaluated π0.5, GR00T, and OpenWAM for bimanual and mobile manipulation. Tailored multimodal inputs, state representations, and action spaces to each platform, including the Nero dual-arm system and Unitree G1D.</li>
+          <li><strong>Real-time execution.</strong> Integrated Real-Time Chunking (RTC) into π0.5 to offset inference delays through asynchronous replanning. Assessed motion continuity and stability in dynamic, long-horizon tasks.</li>
+          <li><strong>Reinforcement learning.</strong> Refined π0.5 for fine manipulation using offline RL. Reproduced HIL-SERL and RLT. Built an online training loop that updates policies using data from human interventions and robot rollouts.</li>
+          <li><strong>Infrastructure.</strong> Built a modular pipeline for teleoperation, data processing, training, and deployment. Decoupled robot I/O, model runtimes, and inference services to support different robots and end effectors.</li>
         </ul>
+        <p class="research-output"><strong>Research output.</strong> <a href="#submitted">IntentWAM</a> is under review. A second manuscript is in preparation.</p>
         <div class="demo-gallery" id="demos">
           <figure class="demo">
             <figcaption id="packaging-title"><strong>Long-Horizon Dynamic Tasks</strong><span>30 s</span></figcaption>
@@ -212,7 +213,7 @@
               </video>
               <button type="button" class="demo-expand" aria-label="Play Long-Horizon Dynamic Tasks" aria-haspopup="dialog" hidden></button>
             </div>
-            <p id="packaging-description">With RTC, π0.5 generates the next action chunk while the robot executes the current one.</p>
+            <p id="packaging-description">RTC lets π0.5 predict the next action chunk while the robot executes the current one.</p>
           </figure>
           <figure class="demo">
             <figcaption id="plug-title"><strong>Fine Manipulation</strong><span>11 s</span></figcaption>
@@ -222,7 +223,7 @@
               </video>
               <button type="button" class="demo-expand" aria-label="Play Fine Manipulation" aria-haspopup="dialog" hidden></button>
             </div>
-            <p id="plug-description">Offline reinforcement learning refines the π0.5 policy for fine manipulation.</p>
+            <p id="plug-description">Offline RL refines π0.5 for precise manipulation using recorded trajectories.</p>
           </figure>
           <figure class="demo">
             <figcaption id="table-title"><strong>Agent + WAM Manipulation</strong><span>47 s</span></figcaption>
@@ -232,7 +233,7 @@
               </video>
               <button type="button" class="demo-expand" aria-label="Play Agent + WAM Manipulation" aria-haspopup="dialog" hidden></button>
             </div>
-            <p id="table-description">OpenWAM is trained on atomic skills to generate bimanual actions from subtask instructions and visual observations.</p>
+            <p id="table-description">OpenWAM learns atomic bimanual skills from images and subtask instructions.</p>
           </figure>
         </div>
       </article>
@@ -240,17 +241,17 @@
         <div class="entry-head"><h3>Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen)</h3><p class="date">Sep 2024 – Jul 2025</p></div>
         <p class="role">Algorithm Research Intern</p>
         <ul>
-          <li><strong>Policy evaluation.</strong> Evaluated OpenVLA, 3D Diffusion Policy, FlowPolicy, and π0 on tasks involving 3D perception and planning.</li>
-          <li><strong>Real-robot experiments.</strong> Designed experiments with logistics robot arms and mobile platforms to assess policy stability and generalization in grasping, sorting, and material handling.</li>
-          <li><strong>Research outcome.</strong> Designed, implemented, and evaluated <a href="#research">ForeDiffusion</a>, a foresight-conditioned diffusion policy published at AAAI 2026.</li>
+          <li><strong>Policy benchmarking.</strong> Reproduced, trained, and evaluated OpenVLA, 3D Diffusion Policy, FlowPolicy, and π0.</li>
+          <li><strong>Diffusion policy design.</strong> Designed and implemented ForeDiffusion to guide action denoising with predicted features of the next observation. Ran baseline comparisons and ablations in simulation on Adroit and MetaWorld.</li>
+          <li><strong>Real-robot experiments.</strong> Devised grasping, sorting, and material handling trials with robotic arms and mobile platforms to assess policy stability and generalization.</li>
         </ul>
+        <p class="research-output"><strong>Research output.</strong> <a href="#research">ForeDiffusion</a> (AAAI 2026)</p>
       </article>
       <article class="entry">
         <div class="entry-head"><h3>Zhuhai Fudan Innovation Institute</h3><p class="date">Jun 2023 – Aug 2023</p></div>
         <p class="role">Assistant Algorithm Engineer</p>
         <ul>
-          <li><strong>Object detection.</strong> Preprocessed and augmented images with Python and OpenCV, then trained and evaluated detectors in PyTorch and Darknet.</li>
-          <li><strong>Video behavior recognition.</strong> Investigated how Gaussian mixture models and convolutions could be combined to detect and classify behavior in video.</li>
+          <li><strong>Computer vision.</strong> Trained and evaluated object detectors and contributed to research on video-based behavior recognition using Gaussian mixture models and convolutions.</li>
         </ul>
       </article>
     </section>

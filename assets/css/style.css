@@ -276,6 +276,7 @@ h3:lang(zh-CN) { font: 600 1.12rem/1.5 var(--sans); }
 .entry ul, ul.contributions { padding-left: 1.1rem; }
 .entry li + li { margin-top: .42rem; }
 .entry li::marker { color: var(--accent); font-size: .8em; }
+.research-output { margin-top: .8rem; color: var(--muted); font-size: .94rem; }
 /* Appointments, robot trials and honors */
 .entry-head, .awards li { display: flex; justify-content: space-between; align-items: baseline; gap: .15rem 1.4rem; }
 .entry-head h3 { font-weight: 600; }

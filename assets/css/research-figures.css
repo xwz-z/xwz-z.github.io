@@ -185,15 +185,3 @@
 @media print {
   .iw-ready > .contributions { display: block; }
 }
-
-/* The short rule spans the measured interval on a 0–100% scale. */
-@media screen {
-  .evidence .paired {position:relative}
-  .evidence .paired::after {
-    content:"";display:block; height:3px;margin:.28rem 0 .15rem auto;
-    width:min(100%,8rem);border-radius:2px;
-    background:linear-gradient(to right,var(--line) var(--low),var(--accent) var(--low) var(--high),var(--line) var(--high));
-  }
-  .iw-evidence:has([aria-pressed=true]) tr:has([aria-pressed=false]) .paired::after {opacity:.35}
-  .iw-evidence tr:has([aria-pressed=true]) {background:transparent}
-}

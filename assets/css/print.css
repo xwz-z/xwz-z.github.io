@@ -38,30 +38,35 @@
   html:lang(en) .study .evidence td {padding-block:.17rem}
   html:lang(en) .page-content > section > h2 {margin-bottom:.5rem}
   section[aria-labelledby="challenges"] .publication {--plate:17%}
-  section[aria-labelledby="challenges"] ~ section {padding-top:.85rem}
-  section[aria-labelledby="challenges"] ~ section > h2 {margin-bottom:.4rem}
+  .page-content > section[aria-labelledby="challenges"] ~ section {padding-top:.68rem}
+  .page-content > section[aria-labelledby="challenges"] > h2,
+  .page-content > section[aria-labelledby="challenges"] ~ section > h2 {margin-bottom:.36rem}
+  .research-output {margin-top:.4rem}
+  .demo p {margin-top:.2rem;line-height:1.38}
   .page-content .education .entry + .entry {margin-top:.55rem;padding-top:0}
   .degree {margin:0}
   .entry-head {flex-direction:row}
   .entry-head h3 {font-size:1.1rem}
+  .entry-head h3, .entry .role, .degree, .awards li {line-height:1.25}
   .role {margin:.1rem 0 .32rem}
-  .entry + .entry {margin-top:.65rem;padding-top:.65rem}
+  .entry + .entry {margin-top:.48rem;padding-top:.48rem}
   .study,.entry,.demo-gallery {break-inside:avoid}
   .publication {--plate:23%;--gap:1.4rem;row-gap:0}
   .publication h3 {font-size:1.24rem}
   .summary,.authors,.evidence,.links {margin-top:.42rem}
   .evidence {font-size:.9rem}
-  .demo-gallery {grid-template-columns:repeat(3,minmax(0,1fr));margin:.65rem 0}
+  .demo-gallery {grid-template-columns:repeat(3,minmax(0,1fr));margin:.48rem 0 0}
   .demo-preview {margin-bottom:.4rem}
-  .awards li + li {margin-top:.3rem}
+  .awards li + li {margin-top:.22rem}
   [aria-labelledby="awards"] {break-inside:avoid}
   .study :is(.authors,.summary,.evidence) {margin-top:.65rem}
   .study .evidence td {padding-block:.3rem}
-  html:lang(en) .entry ul {line-height:1.36}
+  html:lang(en) .entry ul {line-height:1.31}
   html:lang(en) .entry li + li {margin-top:.25rem}
   html:lang(en) .challenge-figure figcaption {white-space:nowrap;font-size:.75rem}
   html:lang(en) .entry + .entry {padding-top:.5rem;margin-top:.5rem}
   html:lang(en) .education .entry + .entry {padding-top:0}
-  html:lang(zh-CN) .entry ul {line-height:1.65}
-  html:lang(zh-CN) .entry li + li {margin-top:.55rem}
+  html:lang(zh-CN) .entry ul {line-height:1.45}
+  html:lang(zh-CN) .entry li + li {margin-top:.32rem}
+  html:lang(zh-CN) .challenge-figure figcaption {margin-inline:-.55rem}
 }
