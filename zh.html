@@ -94,6 +94,7 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 同等贡献）</span></p>
+          <p class="paper-brief" hidden>利用未来表征一致性监督与动作去噪引导，使得扩散模型具备执行前瞻性。</p>
           <p class="summary">现有扩散策略主要依赖短期观测生成动作，缺乏对未来场景变化的显式建模。ForeDiffusion 基于当前观测特征，在隐空间中构建下一时刻的观测表征，并将两者共同作为条件，引导每一步动作去噪。通过未来观测一致性损失，利用真实的下一时刻观测表征提供监督，实现未来视图构建与动作生成的联合优化。</p>
           <table class="evidence fd-evidence" aria-label="仿真任务平均成功率，基线 → ForeDiffusion">
             <thead><tr><th scope="col">仿真评测</th><th scope="col">基线</th><th scope="col">平均成功率</th></tr></thead>
@@ -142,9 +143,9 @@
           </a>
         </div>
         <div class="paper-copy">
-          <p class="venue">审稿中</p>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
+          <p class="paper-brief" hidden>将任务意图锚定于未来观测，以统一的时空表征引导世界动作模型的想象与行动。</p>
           <p class="summary">在面对分布外任务时，世界动作模型仍容易沿用熟悉的操作模式，忽略当前任务意图。IntentWAM 结合任务指令、当前观测与机器人状态，在去噪前构建统一的时空任务意图表征 ForeIntent，作为视频预测与动作生成唯一的任务条件。通过多视角未来帧中对应位置的隐特征监督，将任务意图锚定于未来场景。</p>
           <table class="evidence iw-evidence" aria-label="基线与加入 IntentWAM 后的成功率">
             <thead><tr><th scope="col">成功率 <span class="metric-unit">(%)</span><small>基线 → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
@@ -292,6 +293,7 @@
   <script src="assets/js/section-nav.js" defer></script>
   <script src="assets/js/robot/arm.js" defer></script>
   <script src="assets/js/trajectory.js" defer></script>
+  <script src="assets/js/paper-notes.js" defer></script>
   <script src="assets/js/demo-viewer.js?v=silent" defer></script>
   <script src="assets/js/research-figures.js" defer></script>
   <script src="assets/publications/forediffusion/explorer.js" defer></script>

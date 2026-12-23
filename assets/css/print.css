@@ -10,6 +10,9 @@
   .iw-evidence tr:has([aria-pressed=true]) {background:transparent}
   .page-content {padding:0}
   .profile .identity {margin-top:0}
+  .study .paper-brief {display:block!important;margin-top:.45rem;font-size:.96rem;font-weight:500;color:var(--ink)}
+  .study .summary::before {content:"Summary";font-weight:600;margin-right:.55rem;color:var(--accent);font-size:.9rem}
+  html:lang(zh-CN) .study .summary::before {content:"摘要"}
   .study .paper-insight {display:block;margin:.75rem 0 0;padding:.65rem 0 0;font-size:.94rem}
   .paper-insight h4 {display:inline;margin-right:.55rem}
   .paper-insight p {display:inline}
@@ -32,7 +35,9 @@
   .page-content > section > h2 {font-size:1.54rem;margin-bottom:.68rem}
   section[aria-labelledby="challenges"] {break-before:page;padding-top:0}
   :root:lang(zh-CN) {font-size:12.5px}
-  html:lang(en) .page-content > :is([aria-labelledby="research"],.submissions) {padding-top:1.6rem}
+  html:lang(en) .page-content > :is([aria-labelledby="research"],.submissions) {padding-top:1.15rem}
+  html:lang(en) .study, html:lang(en) .study .paper-insight {line-height:1.4}
+  html:lang(en) .intro :is(.bio,.interests p) {line-height:1.45}
   html:lang(en) .study .paper-insight {margin-top:.5rem;padding-top:.35rem}
   html:lang(en) .study :is(.authors,.summary,.evidence) {margin-top:.36rem}
   html:lang(en) .study .evidence td {padding-block:.17rem}

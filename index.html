@@ -94,6 +94,7 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>(* equal contribution)</span></p>
+          <p class="paper-brief" hidden>ForeDiffusion gives diffusion policies foresight by using a consistency loss to learn future representations that guide action denoising.</p>
           <p class="summary">Existing diffusion policies typically condition action generation on short observation histories without explicitly modeling future scene dynamics. ForeDiffusion constructs a latent representation of the next observation from current observation features and jointly conditions each denoising step on both representations. A future observation consistency loss supervises the constructed representation using the encoded ground-truth next observation, enabling joint optimization of future view construction and action generation.</p>
           <table class="evidence fd-evidence" aria-label="Simulation success rates, baseline → ForeDiffusion">
             <thead><tr><th scope="col">Simulation</th><th scope="col">Baseline</th><th scope="col">Success rate</th></tr></thead>
@@ -128,7 +129,7 @@
           </div>
         </details>
         <div class="paper-insight">
-          <h4>Research insight</h4>
+          <h4>Research Insight</h4>
           <p>The initial intuition was that anticipating future observations could help guide action denoising. In retrospect, predicting the future also offers a way to make better use of each demonstration. A robot learns not only how to act but also how its environment changes in response. Perhaps this is how an intuitive understanding of physical dynamics begins to emerge.</p>
         </div>
       </article>
@@ -142,9 +143,9 @@
           </a>
         </div>
         <div class="paper-copy">
-          <p class="venue">Under review</p>
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
+          <p class="paper-brief" hidden>IntentWAM anchors task intent in future observations, using a shared spatiotemporal representation to guide both imagination and action.</p>
           <p class="summary">On out-of-distribution tasks, world action models tend to revert to familiar manipulation behaviors, overlooking the intended task. IntentWAM integrates language instructions, current observations, and robot states into ForeIntent, a unified spatiotemporal representation of task intent formed prior to denoising. ForeIntent serves as the sole task condition for both video prediction and action generation. By supervising its grid tokens with corresponding latent features from future frames across camera views, IntentWAM anchors task intent in the anticipated future.</p>
           <table class="evidence iw-evidence" aria-label="Success rates before and after adding IntentWAM">
             <thead><tr><th scope="col">Success rate <span class="metric-unit">(%)</span><small>Baseline → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
@@ -170,7 +171,7 @@
           </div>
         </details>
         <div class="paper-insight">
-          <h4>Research insight</h4>
+          <h4>Research Insight</h4>
           <p>A compact representation that captures both task semantics and spatiotemporal structure seems sufficient to guide video prediction and action generation. What’s striking is that a more compact representation may sometimes work even better. Perhaps only certain aspects of the environment’s dynamics matter for choosing an action. Could a model learn to distill those dynamics so the action expert can focus on them?</p>
         </div>
       </article>
@@ -292,6 +293,7 @@
   <script src="assets/js/section-nav.js" defer></script>
   <script src="assets/js/robot/arm.js" defer></script>
   <script src="assets/js/trajectory.js" defer></script>
+  <script src="assets/js/paper-notes.js" defer></script>
   <script src="assets/js/demo-viewer.js?v=silent" defer></script>
   <script src="assets/js/research-figures.js" defer></script>
   <script src="assets/publications/forediffusion/explorer.js" defer></script>

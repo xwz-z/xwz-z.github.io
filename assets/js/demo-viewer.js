@@ -135,7 +135,7 @@ function revealArchitecture() {
   // Keep a deep link in the context of its paper, even after native hash scrolling.
   const paper = architecture.closest('.study');
   const start = matchMedia('(max-width: 43rem)').matches
-    ? paper.querySelector('.paper-copy > .summary') : paper;
+    ? paper.querySelector('.paper-brief:not([hidden]), .paper-copy > .summary') : paper;
   const inset = architecture.getBoundingClientRect().top - start.getBoundingClientRect().top;
   architecture.style.scrollMarginTop = inset + parseFloat(getComputedStyle(start).scrollMarginTop) + 'px';
   architecture.scrollIntoView({behavior: 'instant', block: 'start'});

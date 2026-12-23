@@ -32,6 +32,7 @@ xwz-z.github.io/
 │   ├── favicon.ico
 │   ├── js/
 │   │   ├── demo-viewer.js
+│   │   ├── paper-notes.js
 │   │   ├── research-figures.js
 │   │   ├── robot/
 │   │   │   ├── arm.js
