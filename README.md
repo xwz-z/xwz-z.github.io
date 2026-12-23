@@ -57,10 +57,18 @@ xwz-z.github.io/
 │           ├── LICENSE
 │           └── three.module.min.js
 ├── index.html
+├── src/
+│   ├── content.json
+│   ├── page.html.tmpl
+│   └── render.cjs
 └── zh.html
 ```
 
-Edit corresponding sections in the English and Chinese pages together. Each demo video shares its filename stem with its JPEG poster.
+## Editing the profile
+
+[content.json](src/content.json) holds the profile copy. Translations sit together under `en` and `zh`. Shared values such as email, paper titles and benchmark results appear once. The [page template](src/page.html.tmpl) controls both languages. Double braces escape plain text. Triple braces preserve trusted inline markup such as emphasis and short Chinese phrases. Each demo video shares its filename stem with its JPEG poster.
+
+Run `node src/render.cjs` to rebuild the two static HTML pages or `node src/render.cjs --check` to check for drift. This step uses only Node.js. Changes made directly to `index.html` or `zh.html` will be overwritten. GitHub Pages serves the generated files without a build step.
 
 ## Navigation and interactions
 
@@ -72,4 +80,4 @@ ForeDiffusion’s injection controls update the highlighted path and the success
 
 ## PDF export
 
-Select **Download PDF** beside GitHub to download the two-page profile in the current language. The PDFs in `assets/downloads/` are generated from the public pages. Refresh both files whenever the profile content changes.
+Select **Download PDF** beside GitHub to download the two-page profile in the current language. The PDFs in `assets/downloads/` are generated from the public pages. The HTML renderer leaves these downloads unchanged. Refresh both PDFs with the full export before publishing content changes.

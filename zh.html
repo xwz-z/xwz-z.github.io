@@ -73,12 +73,13 @@
     <div class="page-content">
     <header class="intro">
       <h2>个人简介</h2>
-      <p class="bio">我在<strong>深圳大学</strong>攻读人工智能硕士学位，<span class="compound">目前在<strong>远行光年（Velabot AI）</strong></span>担任<span class="compound">具身智能算法实习生。</span></p>
-      <p class="bio">此前，我在大湾区大学参加联合培养，并在广东省人工智能与数字经济实验室（深圳）和珠海复旦创新研究院实习。</p>
+      <div class="phd-search"><span>寻求博士机会<span class="phd-year">（2027 年或 2028 年入学）</span></span><span>或研究助理（RA）岗位</span></div>
+      <p class="bio">我在<strong>深圳大学</strong>攻读人工智能硕士学位，<span class="compound">目前在<strong>远行光年（Velabot AI）</strong></span><span class="compound">担任具身智能算法实习生。</span></p>
+      <p class="bio">此前，我在大湾区大学参加联合培养，并在<span class="phrase">广东省人工智能</span>与数字经济实验室（深圳）<span class="phrase">和珠海复旦创新研究院实习。</span></p>
       <section class="interests" aria-labelledby="interests-heading" lang="zh-CN">
         <h3 id="interests-heading">研究方向</h3>
-        <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，长期目标是使机器人能够将对物理世界的理解转化为有效且具有泛化能力的行动。</p>
-        <p>我尤其关注<strong>面向机器人动作的多模态表征学习</strong>，重点研究应当从不同模态中学习怎样的表征，以及这些表征如何引导动作生成。</p>
+        <p>我的研究聚焦于<strong>具身智能与机器人操作</strong>，<span class="phrase">长期目标</span>是使机器人能够将对物理世界的理解<span class="phrase">转化为有效且具有泛化能力的行动。</span></p>
+        <p>我尤其关注<strong>面向机器人动作的多模态表征学习</strong>，重点研究应当从不同模态中学习怎样的表征，<span class="phrase">以及这些表征如何引导动作生成。</span></p>
       </section>
     </header>
     <section aria-labelledby="research">
@@ -94,8 +95,8 @@
           <p class="venue">AAAI 2026</p>
           <h3 lang="en"><a href="https://doi.org/10.1609/aaai.v40i22.38934"><span class="short-title">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation</a></h3>
           <p class="authors"><strong>Weize Xie</strong>*, Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu <span>（* 同等贡献）</span></p>
-          <p class="paper-brief" hidden>利用未来表征一致性监督与动作去噪引导，使得扩散模型具备执行前瞻性。</p>
-          <p class="summary">现有扩散策略主要依赖短期观测生成动作，缺乏对未来场景变化的显式建模。ForeDiffusion 基于当前观测特征，在隐空间中构建下一时刻的观测表征，并将两者共同作为条件，引导每一步动作去噪。通过未来观测一致性损失，利用真实的下一时刻观测表征提供监督，实现未来视图构建与动作生成的联合优化。</p>
+          <p class="paper-brief" hidden>利用未来表征<span class="phrase">一致性监督</span><span class="phrase">与动作去噪引导，</span><span class="phrase">使得扩散模型<span class="phrase">具备执行前瞻性。</span></span></p>
+          <p class="summary">现有扩散策略主要依赖短期观测生成动作，缺乏对未来场景变化的显式建模。ForeDiffusion 基于当前观测特征，在隐空间中构建下一时刻的观测表征，并将两者共同作为条件，引导每一步动作去噪。通过未来观测一致性损失，利用真实的下一时刻观测表征提供监督，实现未来视图构建与<span class="phrase">动作生成的联合优化。</span></p>
           <table class="evidence fd-evidence" aria-label="仿真任务平均成功率，基线 → ForeDiffusion">
             <thead><tr><th scope="col">仿真评测</th><th scope="col">基线</th><th scope="col">平均成功率</th></tr></thead>
             <tbody>
@@ -130,7 +131,7 @@
         </details>
         <div class="paper-insight">
           <h4>研究洞察</h4>
-          <p>最初只是希望对未来的预判能够帮助动作去噪。后来觉得，预测未来本身也是一种充分利用示范数据的方式。机器人在学习如何行动的同时，也在学习环境会如何随之变化，或许一些关于物理世界的常识就是这样习得的。</p>
+          <p>最初只是希望对未来的预判能够帮助动作去噪。后来觉得，预测未来本身也是一种充分利用示范数据的方式。机器人在学习如何行动的同时，也在学习环境会如何随之变化，或许一些关于物理世界的<span class="phrase">常识就是这样习得的。</span></p>
         </div>
       </article>
     </section>
@@ -145,8 +146,8 @@
         <div class="paper-copy">
           <h3 lang="en"><span class="short-title">Imagine and Act with Intent:</span> <span class="compound">Future-Anchored</span> Task Intent for World Action Models</h3>
           <p class="authors"><strong>Weize Xie</strong>, Peng Sun, Fucheng Cai, Chenglei Wu, Ying He</p>
-          <p class="paper-brief" hidden>将任务意图锚定于未来观测，以统一的时空表征引导世界动作模型的想象与行动。</p>
-          <p class="summary">在面对分布外任务时，世界动作模型仍容易沿用熟悉的操作模式，忽略当前任务意图。IntentWAM 结合任务指令、当前观测与机器人状态，在去噪前构建统一的时空任务意图表征 ForeIntent，作为视频预测与动作生成唯一的任务条件。通过多视角未来帧中对应位置的隐特征监督，将任务意图锚定于未来场景。</p>
+          <p class="paper-brief" hidden>将任务意图锚定于<span class="phrase">未来观测，</span><span class="phrase">以统一的时空表征引导</span><span class="phrase">世界动作模型的<span class="phrase">想象与行动。</span></span></p>
+          <p class="summary">在面对分布外任务时，世界动作模型仍容易沿用熟悉的操作模式，忽略当前任务意图。IntentWAM 结合任务指令、当前观测与机器人状态，在去噪前构建统一的时空任务意图表征 ForeIntent，作为视频预测与动作生成唯一的任务条件。通过多视角未来帧中对应位置的隐特征监督，将任务意图<span class="phrase">锚定于未来场景。</span></p>
           <table class="evidence iw-evidence" aria-label="基线与加入 IntentWAM 后的成功率">
             <thead><tr><th scope="col">成功率 <span class="metric-unit">(%)</span><small>基线 → IntentWAM</small></th><th scope="col">LIBERO-Plus</th><th scope="col">VLABench</th></tr></thead>
             <tbody>
@@ -172,7 +173,7 @@
         </details>
         <div class="paper-insight">
           <h4>研究洞察</h4>
-          <p>一个兼具语义和时空结构的紧凑表征，似乎就足以同时指导未来想象与动作生成。更有意思的是，更紧凑的表征有时反而能带来更好的表现。或许，动作生成所需要的只是环境动力学中的一部分。能否通过训练将这部分动力学提炼出来，让动作专家更加专注于此？</p>
+          <p>一个兼具语义和时空结构的紧凑表征，似乎就足以同时指导未来想象与动作生成。更有意思的是，更紧凑的表征有时反而能带来更好的表现。或许，动作生成所需要的只是环境动力学中的一部分。能否通过训练将这部分动力学提炼出来，让动作专家<span class="phrase">更加专注于此？</span></p>
         </div>
       </article>
     </section>
@@ -188,7 +189,7 @@
         <div>
         <div class="entry-head"><p class="venue">IROS 2025 Workshop</p><p class="date">2025 年 10 月</p></div>
         <h3>面向开放环境的多模态机器人操作学习研究</h3>
-        <p class="summary">微调 GR00T 策略，使机械臂能根据语言指令和视觉观测完成开放桌面操作。团队在视觉语言操作赛道获<strong>综合第四名</strong>，线上仿真与现场真机评测分别占总分的 40% 和 60%。</p>
+        <p class="summary">微调 GR00T N1.5，使机械臂按语言指令完成多种桌面操作。团队获视觉语言操作赛道<strong class="phrase">综合第四名</strong>（线上仿真占 40%，<span class="phrase">现场真机评测占 60%）。</span></p>
         <div class="links"><a href="https://internrobotics.shlab.org.cn/challenge/2025/">赛事官网</a></div>
         </div>
       </article>
@@ -199,12 +200,12 @@
         <div class="entry-head"><h3>远行光年（Velabot AI）</h3><p class="date">2026 年 5 月至今</p></div>
         <p class="role">具身智能算法实习生</p>
         <ul>
-          <li><strong>模型训练与本体适配：</strong>面向双臂协作与移动操作，训练并评测 π0.5、GR00T 和 OpenWAM，针对 Nero 双臂、Unitree G1D 等平台分别适配多模态观测、状态表征与动作空间。</li>
-          <li><strong>实时策略执行：</strong>在 π0.5 中集成实时动作分块（RTC），通过异步重规划减轻推理延迟的影响，评估长程动态任务中的动作连续性与执行稳定性。</li>
-          <li><strong>强化学习：</strong>用离线强化学习优化 π0.5 的精细操作策略。复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互持续更新策略的训练闭环。</li>
-          <li><strong>机器人学习基础设施：</strong>搭建涵盖遥操作采集、数据处理、训练与真机部署的模块化系统。将机器人接口、模型运行时与推理服务解耦，适配不同本体及夹爪、灵巧手等末端执行器。</li>
+          <li><strong>模型训练与本体适配：</strong>面向双臂协作与移动操作，训练并评测 π0.5、GR00T 和 OpenWAM，针对 Nero 双臂、Unitree G1D 等平台分别适配多模态观测、状态表征<span class="phrase">与动作空间。</span></li>
+          <li><strong>实时策略执行：</strong>在 π0.5 中集成<span class="phrase">实时动作分块（RTC），</span>通过异步重规划减轻推理延迟的影响，评估长程动态任务中的动作连续性<span class="phrase">与执行稳定性。</span></li>
+          <li><strong>强化学习：</strong>用离线强化学习优化 π0.5 的精细操作策略。复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互持续更新策略的<span class="phrase">训练闭环。</span></li>
+          <li><strong>机器人学习基础设施：</strong>搭建涵盖遥操作采集、数据处理、训练与真机部署的模块化系统。将机器人接口、模型运行时与推理服务解耦，适配不同本体及夹爪、灵巧手等<span class="phrase">末端执行器。</span></li>
         </ul>
-        <p class="research-output"><strong>科研成果：</strong><a href="#submitted">IntentWAM</a>（审稿中），另有一篇论文准备投稿。</p>
+        <p class="research-output"><strong>科研成果：</strong><a href="#submitted">IntentWAM</a>，另有一篇<span class="phrase">论文准备投稿。</span></p>
         <div class="demo-gallery" id="demos">
           <figure class="demo">
             <figcaption id="packaging-title"><strong>长程动态任务</strong><span>30 秒</span></figcaption>
@@ -214,7 +215,7 @@
               </video>
               <button type="button" class="demo-expand" aria-label="播放视频：长程动态任务" aria-haspopup="dialog" hidden></button>
             </div>
-            <p id="packaging-description">π0.5 结合 RTC，在执行当前动作片段时异步生成下一段动作。</p>
+            <p id="packaging-description">π0.5 结合 RTC，在执行当前动作片段时异步生成<span class="phrase">下一段动作。</span></p>
           </figure>
           <figure class="demo">
             <figcaption id="plug-title"><strong>精细操作</strong><span>11 秒</span></figcaption>
@@ -224,7 +225,7 @@
               </video>
               <button type="button" class="demo-expand" aria-label="播放视频：精细操作" aria-haspopup="dialog" hidden></button>
             </div>
-            <p id="plug-description">利用离线强化学习优化 π0.5 的精细操作策略。</p>
+            <p id="plug-description">利用离线强化学习优化 π0.5 的<span class="phrase">精细操作策略。</span></p>
           </figure>
           <figure class="demo">
             <figcaption id="table-title"><strong>Agent+WAM操作</strong><span>47 秒</span></figcaption>
@@ -234,17 +235,17 @@
               </video>
               <button type="button" class="demo-expand" aria-label="播放视频：Agent+WAM操作" aria-haspopup="dialog" hidden></button>
             </div>
-            <p id="table-description">通过原子操作（atom）训练，OpenWAM 根据子任务指令和视觉观测生成双臂动作。</p>
+            <p id="table-description">通过原子操作（atom）训练，OpenWAM 根据子任务指令和视觉观测<span class="phrase">生成双臂动作。</span></p>
           </figure>
         </div>
       </article>
       <article class="entry">
-        <div class="entry-head"><h3>广东省人工智能与数字经济实验室（深圳）</h3><p class="date">2024 年 9 月至 2025 年 7 月</p></div>
+        <div class="entry-head"><h3>广东省人工智能与<span class="phrase">数字经济实验室（深圳）</span></h3><p class="date">2024 年 9 月至 2025 年 7 月</p></div>
         <p class="role">算法研究实习生</p>
         <ul>
-          <li><strong>操作策略研究：</strong>复现并训练 OpenVLA、3D Diffusion Policy、FlowPolicy 和 π0，对比评测各策略的表现。</li>
-          <li><strong>扩散策略设计：</strong>提出并实现 ForeDiffusion，用预测的未来观测表征引导动作去噪，并在 Adroit 和 MetaWorld 仿真基准上完成对比与消融实验。</li>
-          <li><strong>真机实验：</strong>设计物流机械臂与移动平台的实验流程，在抓取、分拣和搬运任务中评估策略的稳定性与泛化能力。</li>
+          <li><strong>操作策略研究：</strong>复现并训练 OpenVLA、<span class="phrase">3D Diffusion Policy、</span>FlowPolicy 和 π0，对比评测<span class="phrase">各策略的表现。</span></li>
+          <li><strong>扩散策略设计：</strong>提出并实现 ForeDiffusion，用预测的未来观测表征引导动作去噪，并在 Adroit 和 MetaWorld 仿真基准上完成<span class="phrase">对比与消融实验。</span></li>
+          <li><strong>真机实验：</strong>设计物流机械臂与移动平台的实验流程，在抓取、分拣和搬运任务中评估策略的稳定性与<span class="phrase">泛化能力。</span></li>
         </ul>
         <p class="research-output"><strong>科研成果：</strong><a href="#research">ForeDiffusion</a>（AAAI 2026）</p>
       </article>
@@ -252,7 +253,7 @@
         <div class="entry-head"><h3>珠海复旦创新研究院</h3><p class="date">2023 年 6 月至 2023 年 8 月</p></div>
         <p class="role">算法助理工程师</p>
         <ul>
-          <li><strong>计算机视觉：</strong>开展目标检测模型的训练与评测，参与基于高斯混合模型与卷积运算的视频行为识别研究。</li>
+          <li><strong>计算机视觉：</strong>开展目标检测模型的训练与评测，参与基于高斯混合模型与卷积运算的视频<span class="phrase">行为识别研究。</span></li>
         </ul>
       </article>
     </section>

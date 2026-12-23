@@ -1,0 +1,560 @@
+{
+  "profile": {
+    "name": "Weize Xie",
+    "chineseName": "谢伟泽",
+    "email": "xxxwwwzzz77@gmail.com",
+    "github": "xwz-z",
+    "description": {
+      "en": "Weize Xie’s research on embodied AI and robot manipulation, including publications, submitted manuscripts, and research experience.",
+      "zh": "谢伟泽的学术主页，介绍机器人操作中的动作生成研究、学术论文和实习经历。"
+    },
+    "field": {
+      "en": " | Robot Learning",
+      "zh": " ｜机器人学习"
+    },
+    "portrait": {
+      "en": "Weize Xie at the AAAI conference",
+      "zh": "谢伟泽在 AAAI 会议现场"
+    }
+  },
+  "ui": {
+    "showEmail": {
+      "en": "Show email address",
+      "zh": "显示邮箱地址"
+    },
+    "contents": {
+      "en": "Contents",
+      "zh": "目录"
+    },
+    "download": {
+      "en": "Download PDF",
+      "zh": "下载 PDF"
+    },
+    "nav": {
+      "en": "On this page",
+      "zh": "页内目录"
+    },
+    "language": {
+      "en": "Language",
+      "zh": "语言"
+    },
+    "paper": {
+      "en": "Paper",
+      "zh": "正式论文"
+    },
+    "preprint": {
+      "en": "Preprint",
+      "zh": "预印本"
+    },
+    "code": {
+      "en": "Code",
+      "zh": "代码"
+    },
+    "equal": {
+      "en": "(* equal contribution)",
+      "zh": "（* 同等贡献）"
+    },
+    "simulation": {
+      "en": "Simulation",
+      "zh": "仿真评测"
+    },
+    "baseline": {
+      "en": "Baseline",
+      "zh": "基线"
+    },
+    "success": {
+      "en": "Success rate",
+      "zh": "平均成功率"
+    },
+    "challengeWebsite": {
+      "en": "Challenge website",
+      "zh": "赛事官网"
+    },
+    "seconds": {
+      "en": "s",
+      "zh": "秒"
+    },
+    "close": {
+      "en": "Close",
+      "zh": "关闭"
+    }
+  },
+  "headings": {
+    "about": {
+      "en": "About",
+      "zh": "个人简介"
+    },
+    "publications": {
+      "en": "Publications",
+      "zh": "已发表论文"
+    },
+    "submitted": {
+      "en": "Submitted Manuscripts",
+      "zh": "在投论文"
+    },
+    "challenges": {
+      "en": "Robotics Challenges",
+      "zh": "机器人竞赛"
+    },
+    "experience": {
+      "en": "Experience",
+      "zh": "实习经历"
+    },
+    "education": {
+      "en": "Education",
+      "zh": "教育经历"
+    },
+    "awards": {
+      "en": "Honors & Awards",
+      "zh": "荣誉与奖项"
+    },
+    "interests": {
+      "en": "Research Interests",
+      "zh": "研究方向"
+    },
+    "insight": {
+      "en": "Research Insight",
+      "zh": "研究洞察"
+    },
+    "experienceFull": {
+      "en": "Research & Industry Experience",
+      "zh": "科研与产业实习经历"
+    }
+  },
+  "about": {
+    "availability": {
+      "en": "<span>Seeking a Ph.D. position <span class=\"phd-year\">(2027 or 2028)</span></span> <span>or an RA position</span>",
+      "zh": "<span>寻求博士机会<span class=\"phd-year\">（2027 年或 2028 年入学）</span></span><span>或研究助理（RA）岗位</span>"
+    },
+    "current": {
+      "en": "I am a master’s student in Artificial Intelligence at <strong>Shenzhen University</strong> and an Embodied AI Algorithm Intern at <strong>Velabot AI</strong>.",
+      "zh": "我在<strong>深圳大学</strong>攻读人工智能硕士学位，<span class=\"compound\">目前在<strong>远行光年（Velabot AI）</strong></span><span class=\"compound\">担任具身智能算法实习生。</span>"
+    },
+    "previous": {
+      "en": "I previously received joint research training at Great Bay University and interned at the Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen) and the Zhuhai Fudan Innovation Institute.",
+      "zh": "此前，我在大湾区大学参加联合培养，并在<span class=\"phrase\">广东省人工智能</span>与数字经济实验室（深圳）<span class=\"phrase\">和珠海复旦创新研究院实习。</span>"
+    },
+    "focus": {
+      "en": "My research focuses on <strong>embodied AI and robot manipulation</strong>, with the long-term goal of enabling robots to translate their understanding of the physical world into effective, generalizable actions.",
+      "zh": "我的研究聚焦于<strong>具身智能与机器人操作</strong>，<span class=\"phrase\">长期目标</span>是使机器人能够将对物理世界的理解<span class=\"phrase\">转化为有效且具有泛化能力的行动。</span>"
+    },
+    "interests": {
+      "en": "I am particularly interested in <strong>multimodal representation learning for robotic action</strong>, focusing on what to represent from each modality and how to condition action generation on the learned representations.",
+      "zh": "我尤其关注<strong>面向机器人动作的多模态表征学习</strong>，重点研究应当从不同模态中学习怎样的表征，<span class=\"phrase\">以及这些表征如何引导动作生成。</span>"
+    }
+  },
+  "forediffusion": {
+    "view": {
+      "en": "View the full ForeDiffusion figure",
+      "zh": "查看 ForeDiffusion 完整研究图"
+    },
+    "table": {
+      "en": "Simulation success rates, baseline → ForeDiffusion",
+      "zh": "仿真任务平均成功率，基线 → ForeDiffusion"
+    },
+    "zoomArchitecture": {
+      "en": "Enlarge ForeDiffusion architecture",
+      "zh": "放大 ForeDiffusion 整体架构"
+    },
+    "zoomDenoising": {
+      "en": "Enlarge ForeDiffusion denoising network",
+      "zh": "放大 ForeDiffusion 去噪网络"
+    },
+    "overview": {
+      "en": "Robot manipulation tasks illustrating how a predicted future observation guides action generation.",
+      "zh": "机械臂与仿真操作任务示意图，展示如何用预测的未来观测指导动作生成。"
+    },
+    "architectureAlt": {
+      "en": "The observation and state encoders feed the current condition. The Fore Encoder predicts the next view. Both conditions enter the action denoiser.",
+      "zh": "观测与状态编码器提供当前条件，Fore Encoder 预测下一帧特征，两路条件共同输入动作去噪网络。"
+    },
+    "denoisingAlt": {
+      "en": "Global condition G enters the encoder and middle block. Future condition Ĝ enters the decoder’s residual block before upsampling.",
+      "zh": "当前条件 G 接入编码器和中间模块，预测条件 Ĝ 接入上采样前的解码器残差块。"
+    },
+    "paperUrl": "https://doi.org/10.1609/aaai.v40i22.38934",
+    "preprintUrl": "https://arxiv.org/abs/2601.12925",
+    "codeUrl": "https://github.com/xwz-z/ForeDiffusion",
+    "title": "<span class=\"short-title\">ForeDiffusion:</span> Foresight-Conditioned Diffusion Policy via Future View Construction for Robot Manipulation",
+    "venue": "AAAI 2026",
+    "coauthors": "Yi Ding*, Ying He, Leilei Wang, Binwen Bai, Zheyi Zhao, Chenyang Wang, F. Richard Yu",
+    "highlight": {
+      "en": "ForeDiffusion gives diffusion policies foresight by using a consistency loss to learn future representations that guide action denoising.",
+      "zh": "利用未来表征<span class=\"phrase\">一致性监督</span><span class=\"phrase\">与动作去噪引导，</span><span class=\"phrase\">使得扩散模型<span class=\"phrase\">具备执行前瞻性。</span></span>"
+    },
+    "summary": {
+      "en": "Existing diffusion policies typically condition action generation on short observation histories without explicitly modeling future scene dynamics. ForeDiffusion constructs a latent representation of the next observation from current observation features and jointly conditions each denoising step on both representations. A future observation consistency loss supervises the constructed representation using the encoded ground-truth next observation, enabling joint optimization of future view construction and action generation.",
+      "zh": "现有扩散策略主要依赖短期观测生成动作，缺乏对未来场景变化的显式建模。ForeDiffusion 基于当前观测特征，在隐空间中构建下一时刻的观测表征，并将两者共同作为条件，引导每一步动作去噪。通过未来观测一致性损失，利用真实的下一时刻观测表征提供监督，实现未来视图构建与<span class=\"phrase\">动作生成的联合优化。</span>"
+    },
+    "architecture": {
+      "en": "The <strong>Fore Encoder</strong> predicts the next observation’s features from two consecutive point clouds and robot states. The actual next observation supervises this prediction during training. At inference, the policy uses its own forecast.",
+      "zh": "<strong>Fore Encoder</strong> 根据相邻两帧点云和机器人状态的编码，预测下一帧的观测特征。训练时，真实下一帧的特征提供监督。推理时，策略只使用已有观测和自身的预测。"
+    },
+    "denoising": {
+      "en": "Follow the dashed arrows. The current condition <i>G</i> enters the encoder and middle block. The forecast <i>Ĝ</i> enters the decoder just before upsampling. At every step, the network uses both to estimate the noise in the action sequence.",
+      "zh": "沿虚线看两路条件的注入位置。当前条件 <i>G</i> 进入编码器和中间模块，预测条件 <i>Ĝ</i> 在上采样前进入解码器的残差块。每一步去噪时，网络结合两者估计动作序列中的噪声，再据此更新动作。"
+    },
+    "insight": {
+      "en": "The initial intuition was that anticipating future observations could help guide action denoising. In retrospect, predicting the future also offers a way to make better use of each demonstration. A robot learns not only how to act but also how its environment changes in response. Perhaps this is how an intuitive understanding of physical dynamics begins to emerge.",
+      "zh": "最初只是希望对未来的预判能够帮助动作去噪。后来觉得，预测未来本身也是一种充分利用示范数据的方式。机器人在学习如何行动的同时，也在学习环境会如何随之变化，或许一些关于物理世界的<span class=\"phrase\">常识就是这样习得的。</span>"
+    },
+    "figureGroup": {
+      "en": "ForeDiffusion paper figures",
+      "zh": "ForeDiffusion 论文插图"
+    },
+    "architectureTab": {
+      "en": "Policy architecture",
+      "zh": "整体架构"
+    },
+    "denoisingTab": {
+      "en": "Action denoising",
+      "zh": "动作去噪"
+    },
+    "average": {
+      "task": "Adroit & MetaWorld",
+      "baseline": "SDM Policy",
+      "before": "74.81",
+      "after": "80.56"
+    },
+    "hard": {
+      "task": {
+        "en": "MetaWorld · 12 challenging tasks",
+        "zh": "MetaWorld · 12 项复杂任务"
+      },
+      "baseline": "3D Diffusion Policy",
+      "before": "48",
+      "after": "71"
+    },
+    "action": {
+      "en": "Explore method & ablation",
+      "zh": "交互架构与消融实验"
+    }
+  },
+  "intentwam": {
+    "view": {
+      "en": "View the full IntentWAM overview",
+      "zh": "查看 IntentWAM 完整概览图"
+    },
+    "table": {
+      "en": "Success rates before and after adding IntentWAM",
+      "zh": "基线与加入 IntentWAM 后的成功率"
+    },
+    "overview": {
+      "en": "Given the instruction to put the cream cheese in the bowl, the baseline moves the bowl. IntentWAM picks up the cream cheese.",
+      "zh": "指令要求把奶油奶酪放进碗里。基线策略移动了碗，IntentWAM 则拿起奶油奶酪完成任务。"
+    },
+    "architectureAlt": {
+      "en": "ForeIntent construction, future feature supervision and shared conditioning for video and action generation",
+      "zh": "ForeIntent 的多模态构建、未来特征监督与视频和动作分支的共享条件"
+    },
+    "coauthors": "Peng Sun, Fucheng Cai, Chenglei Wu, Ying He",
+    "title": "<span class=\"short-title\">Imagine and Act with Intent:</span> <span class=\"compound\">Future-Anchored</span> Task Intent for World Action Models",
+    "highlight": {
+      "en": "IntentWAM anchors task intent in future observations, using a shared spatiotemporal representation to guide both imagination and action.",
+      "zh": "将任务意图锚定于<span class=\"phrase\">未来观测，</span><span class=\"phrase\">以统一的时空表征引导</span><span class=\"phrase\">世界动作模型的<span class=\"phrase\">想象与行动。</span></span>"
+    },
+    "summary": {
+      "en": "On out-of-distribution tasks, world action models tend to revert to familiar manipulation behaviors, overlooking the intended task. IntentWAM integrates language instructions, current observations, and robot states into ForeIntent, a unified spatiotemporal representation of task intent formed prior to denoising. ForeIntent serves as the sole task condition for both video prediction and action generation. By supervising its grid tokens with corresponding latent features from future frames across camera views, IntentWAM anchors task intent in the anticipated future.",
+      "zh": "在面对分布外任务时，世界动作模型仍容易沿用熟悉的操作模式，忽略当前任务意图。IntentWAM 结合任务指令、当前观测与机器人状态，在去噪前构建统一的时空任务意图表征 ForeIntent，作为视频预测与动作生成唯一的任务条件。通过多视角未来帧中对应位置的隐特征监督，将任务意图<span class=\"phrase\">锚定于未来场景。</span>"
+    },
+    "insight": {
+      "en": "A compact representation that captures both task semantics and spatiotemporal structure seems sufficient to guide video prediction and action generation. What’s striking is that a more compact representation may sometimes work even better. Perhaps only certain aspects of the environment’s dynamics matter for choosing an action. Could a model learn to distill those dynamics so the action expert can focus on them?",
+      "zh": "一个兼具语义和时空结构的紧凑表征，似乎就足以同时指导未来想象与动作生成。更有意思的是，更紧凑的表征有时反而能带来更好的表现。或许，动作生成所需要的只是环境动力学中的一部分。能否通过训练将这部分动力学提炼出来，让动作专家<span class=\"phrase\">更加专注于此？</span>"
+    },
+    "action": {
+      "en": "Explore method & attention masks",
+      "zh": "交互架构与注意力掩码"
+    },
+    "success": {
+      "en": "Success rate",
+      "zh": "成功率"
+    },
+    "baseline": {
+      "en": "Baseline → IntentWAM",
+      "zh": "基线 → IntentWAM"
+    },
+    "libero": "LIBERO-Plus",
+    "vlaBench": "VLABench",
+    "fast": {
+      "model": "Fast-WAM",
+      "liberoBefore": "50.0",
+      "liberoAfter": "77.9",
+      "vlaBenchBefore": "35.0",
+      "vlaBenchAfter": "46.5"
+    },
+    "open": {
+      "model": "OpenWAM-α",
+      "liberoBefore": "69.2",
+      "liberoAfter": "74.1",
+      "vlaBenchBefore": "58.9",
+      "vlaBenchAfter": "65.2"
+    },
+    "intent": {
+      "label": {
+        "en": "Task intent",
+        "zh": "意图提取"
+      },
+      "detail": {
+        "en": "Before each action chunk, learned queries combine current camera views, robot state and the instruction into a spatiotemporal representation called ForeIntent.",
+        "zh": "在每个动作片段去噪前，可学习的查询向量结合当前多视角观测、机器人状态和指令，提取时空表征 ForeIntent。"
+      }
+    },
+    "supervision": {
+      "label": {
+        "en": "Future supervision",
+        "zh": "未来监督"
+      },
+      "detail": {
+        "en": "Most ForeIntent tokens map to a specific view, time and spatial location. During training each predicts the visual feature at that position in a future frame.",
+        "zh": "大部分 ForeIntent 标记各自对应一个相机视角、未来时刻和空间位置。训练时，每个标记预测该位置的视觉特征。"
+      }
+    },
+    "conditioning": {
+      "label": {
+        "en": "Shared conditioning",
+        "zh": "共享条件"
+      },
+      "detail": {
+        "en": "Both video prediction and action generation use ForeIntent as their sole task condition.",
+        "zh": "视频预测与动作生成均以 ForeIntent 作为唯一的任务条件。"
+      }
+    }
+  },
+  "iros": {
+    "image": {
+      "en": "Tabletop manipulation on the physical robot",
+      "zh": "开放桌面操作的真机评测场景"
+    },
+    "caption": {
+      "en": "On-site robot trial",
+      "zh": "开放桌面操作的真机评测场景"
+    },
+    "venue": "IROS 2025 Workshop",
+    "date": {
+      "en": "Oct 2025",
+      "zh": "2025 年 10 月"
+    },
+    "title": {
+      "en": "Challenge of Multimodal Robot Learning in InternUtopia and Real World",
+      "zh": "面向开放环境的多模态机器人操作学习研究"
+    },
+    "summary": {
+      "en": "Fine-tuned GR00T N1.5 for multi-task tabletop manipulation. The team placed <strong>4th overall</strong> in Vision-Language Manipulation (40% online simulation, 60% on‑site robot trials).",
+      "zh": "微调 GR00T N1.5，使机械臂按语言指令完成多种桌面操作。团队获视觉语言操作赛道<strong class=\"phrase\">综合第四名</strong>（线上仿真占 40%，<span class=\"phrase\">现场真机评测占 60%）。</span>"
+    },
+    "url": "https://internrobotics.shlab.org.cn/challenge/2025/"
+  },
+  "velabot": {
+    "name": {
+      "en": "Velabot AI",
+      "zh": "远行光年（Velabot AI）"
+    },
+    "dates": {
+      "en": "May 2026 – Present",
+      "zh": "2026 年 5 月至今"
+    },
+    "role": {
+      "en": "Embodied AI Algorithm Intern",
+      "zh": "具身智能算法实习生"
+    },
+    "training": {
+      "en": "<strong>Model training &amp; adaptation.</strong> Trained and evaluated π0.5, GR00T, and OpenWAM for bimanual and mobile manipulation. Tailored multimodal inputs, state representations, and action spaces to each platform, including the Nero dual-arm system and Unitree G1D.",
+      "zh": "<strong>模型训练与本体适配：</strong>面向双臂协作与移动操作，训练并评测 π0.5、GR00T 和 OpenWAM，针对 Nero 双臂、Unitree G1D 等平台分别适配多模态观测、状态表征<span class=\"phrase\">与动作空间。</span>"
+    },
+    "realtime": {
+      "en": "<strong>Real-time execution.</strong> Integrated Real-Time Chunking (RTC) into π0.5 to offset inference delays through asynchronous replanning. Assessed motion continuity and stability in dynamic, long-horizon tasks.",
+      "zh": "<strong>实时策略执行：</strong>在 π0.5 中集成<span class=\"phrase\">实时动作分块（RTC），</span>通过异步重规划减轻推理延迟的影响，评估长程动态任务中的动作连续性<span class=\"phrase\">与执行稳定性。</span>"
+    },
+    "rl": {
+      "en": "<strong>Reinforcement learning.</strong> Refined π0.5 for fine manipulation using offline RL. Reproduced HIL-SERL and RLT. Built an online training loop that updates policies using data from human interventions and robot rollouts.",
+      "zh": "<strong>强化学习：</strong>用离线强化学习优化 π0.5 的精细操作策略。复现 HIL-SERL 和 RLT，搭建利用人工接管数据与真机在线交互持续更新策略的<span class=\"phrase\">训练闭环。</span>"
+    },
+    "infrastructure": {
+      "en": "<strong>Infrastructure.</strong> Built a modular pipeline for teleoperation, data processing, training, and deployment. Decoupled robot I/O, model runtimes, and inference services to support different robots and end effectors.",
+      "zh": "<strong>机器人学习基础设施：</strong>搭建涵盖遥操作采集、数据处理、训练与真机部署的模块化系统。将机器人接口、模型运行时与推理服务解耦，适配不同本体及夹爪、灵巧手等<span class=\"phrase\">末端执行器。</span>"
+    },
+    "output": {
+      "en": "<strong>Research output.</strong> <a href=\"#submitted\">IntentWAM</a> and a second manuscript in preparation.",
+      "zh": "<strong>科研成果：</strong><a href=\"#submitted\">IntentWAM</a>，另有一篇<span class=\"phrase\">论文准备投稿。</span>"
+    }
+  },
+  "laboratory": {
+    "name": {
+      "en": "Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen)",
+      "zh": "广东省人工智能与<span class=\"phrase\">数字经济实验室（深圳）</span>"
+    },
+    "dates": {
+      "en": "Sep 2024 – Jul 2025",
+      "zh": "2024 年 9 月至 2025 年 7 月"
+    },
+    "role": {
+      "en": "Algorithm Research Intern",
+      "zh": "算法研究实习生"
+    },
+    "benchmark": {
+      "en": "<strong>Policy benchmarking.</strong> Reproduced, trained, and evaluated OpenVLA, 3D Diffusion Policy, FlowPolicy, and π0.",
+      "zh": "<strong>操作策略研究：</strong>复现并训练 OpenVLA、<span class=\"phrase\">3D Diffusion Policy、</span>FlowPolicy 和 π0，对比评测<span class=\"phrase\">各策略的表现。</span>"
+    },
+    "diffusion": {
+      "en": "<strong>Diffusion policy design.</strong> Designed and implemented ForeDiffusion to guide action denoising with predicted features of the next observation. Ran baseline comparisons and ablations in simulation on Adroit and MetaWorld.",
+      "zh": "<strong>扩散策略设计：</strong>提出并实现 ForeDiffusion，用预测的未来观测表征引导动作去噪，并在 Adroit 和 MetaWorld 仿真基准上完成<span class=\"phrase\">对比与消融实验。</span>"
+    },
+    "hardware": {
+      "en": "<strong>Real-robot experiments.</strong> Devised grasping, sorting, and material handling trials with robotic arms and mobile platforms to assess policy stability and generalization.",
+      "zh": "<strong>真机实验：</strong>设计物流机械臂与移动平台的实验流程，在抓取、分拣和搬运任务中评估策略的稳定性与<span class=\"phrase\">泛化能力。</span>"
+    },
+    "output": {
+      "en": "<strong>Research output.</strong> <a href=\"#research\">ForeDiffusion</a> (AAAI 2026)",
+      "zh": "<strong>科研成果：</strong><a href=\"#research\">ForeDiffusion</a>（AAAI 2026）"
+    }
+  },
+  "fudan": {
+    "name": {
+      "en": "Zhuhai Fudan Innovation Institute",
+      "zh": "珠海复旦创新研究院"
+    },
+    "dates": {
+      "en": "Jun 2023 – Aug 2023",
+      "zh": "2023 年 6 月至 2023 年 8 月"
+    },
+    "role": {
+      "en": "Assistant Algorithm Engineer",
+      "zh": "算法助理工程师"
+    },
+    "vision": {
+      "en": "<strong>Computer vision.</strong> Trained and evaluated object detectors and contributed to research on video-based behavior recognition using Gaussian mixture models and convolutions.",
+      "zh": "<strong>计算机视觉：</strong>开展目标检测模型的训练与评测，参与基于高斯混合模型与卷积运算的视频<span class=\"phrase\">行为识别研究。</span>"
+    }
+  },
+  "masters": {
+    "name": {
+      "en": "Shenzhen University",
+      "zh": "深圳大学"
+    },
+    "dates": {
+      "en": "Sep 2024 – Jun 2027",
+      "zh": "2024 年 9 月至 2027 年 6 月"
+    },
+    "degree": {
+      "en": "Master’s in Artificial Intelligence",
+      "zh": "人工智能硕士（在读）"
+    },
+    "city": {
+      "en": "· Shenzhen, China",
+      "zh": "· 深圳"
+    }
+  },
+  "bachelors": {
+    "name": {
+      "en": "Zhongkai University of Agriculture and Engineering",
+      "zh": "仲恺农业工程学院"
+    },
+    "dates": {
+      "en": "Oct 2020 – Jun 2024",
+      "zh": "2020 年 10 月至 2024 年 6 月"
+    },
+    "degree": {
+      "en": "Bachelor’s in Data Science and Big Data Technology",
+      "zh": "数据科学与大数据技术学士"
+    },
+    "city": {
+      "en": "· Guangzhou, China",
+      "zh": "· 广州"
+    }
+  },
+  "demos": {
+    "packaging": {
+      "title": {
+        "en": "Long-Horizon Dynamic Tasks",
+        "zh": "长程动态任务"
+      },
+      "seconds": "30",
+      "fallback": {
+        "en": "Open the long-horizon manipulation video",
+        "zh": "打开长程动态任务视频"
+      },
+      "play": {
+        "en": "Play Long-Horizon Dynamic Tasks",
+        "zh": "播放视频：长程动态任务"
+      },
+      "description": {
+        "en": "RTC lets π0.5 predict the next action chunk while the robot executes the current one.",
+        "zh": "π0.5 结合 RTC，在执行当前动作片段时异步生成<span class=\"phrase\">下一段动作。</span>"
+      }
+    },
+    "plug": {
+      "title": {
+        "en": "Fine Manipulation",
+        "zh": "精细操作"
+      },
+      "seconds": "11",
+      "fallback": {
+        "en": "Open the fine manipulation video",
+        "zh": "打开精细操作视频"
+      },
+      "play": {
+        "en": "Play Fine Manipulation",
+        "zh": "播放视频：精细操作"
+      },
+      "description": {
+        "en": "Offline RL refines π0.5 for precise manipulation using recorded trajectories.",
+        "zh": "利用离线强化学习优化 π0.5 的<span class=\"phrase\">精细操作策略。</span>"
+      }
+    },
+    "table": {
+      "title": {
+        "en": "Agent + WAM Manipulation",
+        "zh": "Agent+WAM操作"
+      },
+      "seconds": "47",
+      "fallback": {
+        "en": "Open the Agent + WAM manipulation video",
+        "zh": "打开Agent+WAM操作视频"
+      },
+      "play": {
+        "en": "Play Agent + WAM Manipulation",
+        "zh": "播放视频：Agent+WAM操作"
+      },
+      "description": {
+        "en": "OpenWAM learns atomic bimanual skills from images and subtask instructions.",
+        "zh": "通过原子操作（atom）训练，OpenWAM 根据子任务指令和视觉观测<span class=\"phrase\">生成双臂动作。</span>"
+      }
+    }
+  },
+  "awards": {
+    "shenzhen": {
+      "name": {
+        "en": "Shenzhen University Academic Scholarship",
+        "zh": "深圳大学学业奖学金"
+      },
+      "date": {
+        "en": "2025 and 2026",
+        "zh": "2025 年、2026 年"
+      }
+    },
+    "greatBay": {
+      "name": {
+        "en": "Great Bay University Academic Scholarship",
+        "zh": "大湾区大学学业奖学金"
+      },
+      "date": {
+        "en": "2025 and 2026",
+        "zh": "2025 年、2026 年"
+      }
+    },
+    "lingbot": {
+      "name": {
+        "en": "LingBot-VLA 2.0 Creative Project Award",
+        "zh": "LingBot-VLA 2.0 创意项目奖"
+      },
+      "date": {
+        "en": "Q3 2026",
+        "zh": "2026 年第三季度"
+      },
+      "organizer": {
+        "en": "Robbyant",
+        "zh": "蚂蚁灵波科技"
+      }
+    }
+  }
+}

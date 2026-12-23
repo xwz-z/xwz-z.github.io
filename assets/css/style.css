@@ -164,8 +164,15 @@ h3:lang(zh-CN) { font: 600 1.12rem/1.5 var(--sans); }
 .interests { margin-top: 1.45rem; }
 .interests h3 { font: 600 1.05rem/1.45 var(--sans); color: var(--accent); letter-spacing: 0; }
 .interests p { margin-top: .55rem; }
-@media (min-width: 43.01rem) {
+@media print and (min-width: 43.01rem) {
   .bio:lang(zh-CN), .interests p:lang(zh-CN) { text-wrap: balance; }
+}
+@media screen {
+  /* Keep short Chinese phrases intact without balancing entire paragraphs. */
+  :is(p, li):lang(zh-CN):has(> .phrase) { text-wrap: wrap; }
+  .phrase:lang(zh-CN) { display: inline-block; max-inline-size: 100%; text-wrap: wrap; }
+  .bio:first-of-type:lang(zh-CN) { font-size: 1.16rem; }
+  .entry-head h3:lang(zh-CN) { text-wrap: balance; }
 }
 .page-content > section { padding-top: 2.25rem; }
 .page-content > :is(.intro, section) > h2 { display: flex; align-items: center; gap: 1.35rem; margin-bottom: 1.3rem; }
@@ -380,7 +387,7 @@ h3:lang(zh-CN) { font: 600 1.12rem/1.5 var(--sans); }
 }
 @media (max-width: 43rem) {
   .intro .bio:first-of-type { font-size: 1.16rem; line-height: 1.5; }
-  .intro .bio:first-of-type:lang(zh-CN) { font-size: 1.12rem; }
+  .intro .bio:first-of-type:lang(zh-CN) { font-size: clamp(1rem, 5vw, 1.12rem); }
   .interests { margin-top: 1.2rem; }
   .page-content > section { padding-top: 2.15rem; }
   h2 { font-size: 1.75rem; }
@@ -443,6 +450,15 @@ h3:lang(zh-CN) { font: 600 1.12rem/1.5 var(--sans); }
 
     > section { padding-top: var(--section-space); }
     > :is(.intro, section) > h2 { margin-bottom: var(--heading-space); }
+    .phd-search span { display: inline-block; max-inline-size: 100%; }
+    .phd-search .phd-year { font-weight: 400; }
+    .phd-search {
+      margin-bottom: var(--paragraph-space);
+      color: var(--accent);
+      font-weight: 600;
+      line-height: 1.55;
+      text-wrap: balance;
+    }
     .bio, .interests p, .summary, .entry ul, .contributions { line-height: 1.75; }
     .bio:first-of-type { line-height: 1.58; }
     .bio:first-of-type:lang(zh-CN) { line-height: 1.78; }
@@ -538,7 +554,10 @@ h3:lang(zh-CN) { font: 600 1.12rem/1.5 var(--sans); }
     .authors { margin-top: .4rem; line-height: 1.45; }
     .paper-brief { text-wrap: balance; margin-top: .72rem; font-size: .972rem; line-height: 1.58; scroll-margin-top: 4.5rem; }
     .evidence { margin-top: .88rem; }
-    @media (min-width: 43.01rem) { .evidence tbody :is(th,td) { padding-block: .2rem; } }
+    @media (min-width: 43.01rem) {
+      .paper-brief:lang(zh-CN) { text-wrap: wrap; }
+      .evidence tbody :is(th,td) { padding-block: .2rem; }
+    }
     .paper-actions {
       display: grid; grid-column: 1 / -1; min-width: 0; container: actions / inline-size;
       --start: calc(var(--plate) + var(--gap));
